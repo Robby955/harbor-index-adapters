@@ -1,0 +1,940 @@
+{
+  "counts": {
+    "wrong_rejected": 464,
+    "correct_accepted": 116,
+    "blank_rejected": 116,
+    "published_letters_checked": 104,
+    "identical_requests": 116,
+    "upstream_missing": 12
+  },
+  "tasks": [
+    {
+      "task": "livemathematicianbench/lmb-2606-27329v2-alt1",
+      "id": "2606.27329v2::alt1",
+      "prompt_sha256": "1b512be3c669770850c8c3254670c29df2d3220713e7b652c7300c0fc42402f0",
+      "request_sha256": "96089caf3557d967788e9bae4165a8bcc00dee91c53e70673b144d4de93863b9",
+      "historical_letter_present": true,
+      "task_checksum": "c3b5447bae8a0882383165f50c6387f6ce2d07a25180fa7c9dd1eadf4315a72a"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-29446v1-orig",
+      "id": "2606.29446v1::orig",
+      "prompt_sha256": "72de88927b298b9c70a5b4f44514bfac454004754370c66a4a770fe547d73740",
+      "request_sha256": "367b42b10745c8ec8ca91be262407c43a6577e6140f3e9c5d644ea674e2d38b8",
+      "historical_letter_present": true,
+      "task_checksum": "e1cf32a9fc332b969ba33b150d4cac0c6f5d93503658bdb8b929af69efff0cd3"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-28767v1-alt1",
+      "id": "2606.28767v1::alt1",
+      "prompt_sha256": "cc38f8f60f8febb6549f3480ffa20e9ff224b0c0f56222c26eba5a96bb5c7172",
+      "request_sha256": "053fb67dd9e969eb90ca168509bdcc1380eac8f89d5ad54a9142f2d19049d288",
+      "historical_letter_present": true,
+      "task_checksum": "a4b32145571c63399d3a02f9155eb26e924806649ad7959a6081f1a15906dbe6"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-27066v1-alt1",
+      "id": "2606.27066v1::alt1",
+      "prompt_sha256": "c3644ed989695e940ed861fe16dc41a0d0949a492d7a24c5bf2405b5db7f7aaf",
+      "request_sha256": "96d41a2804b694859aff862e71a331ffc2567d03d07368eb60657a856b1bd6ae",
+      "historical_letter_present": true,
+      "task_checksum": "a0bd569034a61e69e3c9e14790521895bb3d8bfb72a3c27a3da98ad928a9d98c"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-23661v2-alt1",
+      "id": "2606.23661v2::alt1",
+      "prompt_sha256": "d98fe4c18230b72312bd0247a00a3712b7b251f53aee1bd86df3b8efd00173fe",
+      "request_sha256": "46335c2fa32ef41d8717006abe00eb73f6aacdf5c5f2986ad8f47c0b88d8c041",
+      "historical_letter_present": false,
+      "task_checksum": "d3a5aaa80a07c39e6200c161578972c38d3b8a223b33707d5f4e56c00d288e63"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-19217v1-alt1",
+      "id": "2606.19217v1::alt1",
+      "prompt_sha256": "6a7a1e1b750542e0205ff04239feee6dd420d30e41cd56cf55b42215bab30f90",
+      "request_sha256": "52874b698abde257e84545190d75bce5913529dd7fb7d68f6589bd4d62e07959",
+      "historical_letter_present": true,
+      "task_checksum": "db41b658fe95727b7363c752a55270bf93b7f3f4be704ba0d7abdb7221c148bd"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-24872v2-alt1",
+      "id": "2606.24872v2::alt1",
+      "prompt_sha256": "952b12101e39fc4a007c78466f36b966b9c7dfd845ebb75fc66c2b6ff30af655",
+      "request_sha256": "fb96bbd0c4709770fbd48de9f5d11ef82cf1ec999cdaabdfd96a564bd0992b57",
+      "historical_letter_present": false,
+      "task_checksum": "2db758f7e754da510017149118d22ff88f94f50feb7b59d50e345574220b38e0"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-17992v1-alt1",
+      "id": "2606.17992v1::alt1",
+      "prompt_sha256": "d453969457b3a83452f23a5531f113c4abc20466286aa1db533ce52117c7639f",
+      "request_sha256": "08572e46d77bb8511c9f7732c6062fa28f1a645e1b02b3bb0f001124609b6c43",
+      "historical_letter_present": true,
+      "task_checksum": "1d0b30f2b6362d56dbefae16a9d4d66e94a94bd635929e426fb7357c02f563b9"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-19131v1-orig",
+      "id": "2606.19131v1::orig",
+      "prompt_sha256": "647607d1f2e0d6b49d7f322fb49c7f8c18d1157f79a2e7ed2097c7e106f71400",
+      "request_sha256": "cbc5e8d20e150eb9f6c816ac1cc387b64ea81a6b0fc222ef1ca48afa67c5cd11",
+      "historical_letter_present": true,
+      "task_checksum": "d4db8a9e3956965733c8422fef589e6510eb4c2a85cd4fde691d727118735a7b"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-23762v1-alt1",
+      "id": "2606.23762v1::alt1",
+      "prompt_sha256": "b4d1c893c6b3fca8ca9ae098a936939f4ec565e08c265c2fe2a26f9a646e332a",
+      "request_sha256": "2d64e7096b6ca65d45fea0249d8102e6ff2eac834be38937adb8f4ba0dd84b4f",
+      "historical_letter_present": true,
+      "task_checksum": "81cd6ad75924fc266624bd8695dd084b8e789d72b1096935928c814950397759"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-17611v2-orig",
+      "id": "2606.17611v2::orig",
+      "prompt_sha256": "ad014fcf64d2b5e4226d3d7516ac892f8e9ff2de151d54022698f664a62b2857",
+      "request_sha256": "73f8fb276ec1d580cbdf5797a0b66510a35fdbe6ce0451f56cd57ea39c442c7c",
+      "historical_letter_present": true,
+      "task_checksum": "103db141ace9bd5d083c557de0d21baf004f6ce28e662e9f3c044562ebb9719c"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-20775v2-alt1",
+      "id": "2606.20775v2::alt1",
+      "prompt_sha256": "c87ba9e4589e9b7499c0b54c1989f560216cfeb08e5941eb515cfcf7efba5498",
+      "request_sha256": "6d9d21f65efa61d968cfe25cf8015410ffa268df08d7cd8b793885c8b1472296",
+      "historical_letter_present": true,
+      "task_checksum": "1dd63c53714e8b9a71f44cb774225fa4e8c7b46b2e1e0e9afc8ebcd10efcac43"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-29044v1-orig",
+      "id": "2606.29044v1::orig",
+      "prompt_sha256": "12bce6f246b32506afe7546ec3458da4b902ea20373adc2c1d1605f9773247d7",
+      "request_sha256": "8bfbf4bdccb4aa1708b5d993707f46c7f8d14783159efb84fd4de0236c65e549",
+      "historical_letter_present": true,
+      "task_checksum": "285bdff1c94eeac7d60917e048da961804f6434c503dfd491817b65a13ae2ba4"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-28080v1-alt1",
+      "id": "2606.28080v1::alt1",
+      "prompt_sha256": "4bb4880a98b0b49d440f6c3d42d0c35b19bc75301370f1bba9638db5c6125080",
+      "request_sha256": "9207b5adb55f3a5da7803c762faaae12a54cc16f5fec00bc39498cfe60b41b57",
+      "historical_letter_present": true,
+      "task_checksum": "5a818bce1ddf48740cd05db8196fdd29734c53c3bde34f3a5f6d3b7f7033682f"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2607-00123v1-orig",
+      "id": "2607.00123v1::orig",
+      "prompt_sha256": "2318993ac97e439997b4dadf0488779168da1ebaf14cc8cd35feb27ce36db0ad",
+      "request_sha256": "487a43fa67398efbc4501bf15d34ed1e56f2be3c0ca3cfc353310d30f40fc982",
+      "historical_letter_present": false,
+      "task_checksum": "388523f9b58e0064df2e193e93bda1c092bb06ab594a781a71b69da5edb745e5"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-24882v1-alt1",
+      "id": "2606.24882v1::alt1",
+      "prompt_sha256": "624774b8c2a1e38e170f229e5e97b8f0cad5046bb21da46600d61ac50a2746d8",
+      "request_sha256": "e2672959f97765affd54d38eb19431bf9383307f00a18785b8b06c58b39850d0",
+      "historical_letter_present": true,
+      "task_checksum": "be99ef8dd95a7e0464cef4e85e667fb997cabde9909a069b51e92601b2fba9d9"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-22997v1-orig",
+      "id": "2606.22997v1::orig",
+      "prompt_sha256": "179e6789298d2f429c7e9659207215e31e8ea7100c508bec48977f24dfd7541c",
+      "request_sha256": "0e197201d23de5406748038cca77006d48de0424ffe56ebaf3c77e7cf69e2e70",
+      "historical_letter_present": false,
+      "task_checksum": "d0df47b5a5f707bb13d5e59b4948ab473b7d33655ee827841f12e5728e2f733b"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-16357v1-orig",
+      "id": "2606.16357v1::orig",
+      "prompt_sha256": "fb54b39ad41ca1b7253ef1be4e6d5b6d8d7fa01f2431e99279a75d2c2ade942c",
+      "request_sha256": "7c154b3452498569253231d5460da86f60cc4c82ceeffd733ae4459a45941372",
+      "historical_letter_present": true,
+      "task_checksum": "c73985bc4343dbc8324ecc07a144e18497d12d3a4dc4875f4addac6663e64451"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-17447v1-alt1",
+      "id": "2606.17447v1::alt1",
+      "prompt_sha256": "73eb7875953da4048565855104bb52380fd7c9305e331c2d965d177a9ef80879",
+      "request_sha256": "500eec635fa748d463e3139c66a61721c26a85d74f96c880dda84a2d28ae58a0",
+      "historical_letter_present": false,
+      "task_checksum": "fbf7ac45933610d184fc4b98d3d3d0dbf00a9ae91e5e1f6c46b42a7dd05e124b"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-17757v1-alt1",
+      "id": "2606.17757v1::alt1",
+      "prompt_sha256": "615f94c11dfada32c21b62fc8884fc40ca508af153920f0ad181b06d938ce88a",
+      "request_sha256": "0225352160d15e2ff12dbd98bc08b669063711d695aacfed2c1741e731ee0258",
+      "historical_letter_present": false,
+      "task_checksum": "c02e73b43f68baf09100f83e233ca7cc845dd6f8ad7dda5696ebd59e6b64b1dd"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-14572v1-alt1",
+      "id": "2606.14572v1::alt1",
+      "prompt_sha256": "b708dfa3663c5ce053a8c301079e2adfcbfb39b4f8daf024e547842236e66e0d",
+      "request_sha256": "87878bbe68b3231729aea7ea7c130124bb6fdff2b1b5faad0ad36b2a425d6497",
+      "historical_letter_present": true,
+      "task_checksum": "4c6b7ed150117c6d286b5c01386d8b5b885a339ab74c0ffd1223f4307dd7e4cc"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-19095v1-alt1",
+      "id": "2606.19095v1::alt1",
+      "prompt_sha256": "323c1734dbbf52d8199d4bfc61e7f45a2a9282fb37bf60a46b25c4d411377d3c",
+      "request_sha256": "1ecbb2a558c90930a3612ed721442bd4f1d747f0e9ec93276833d1979ca72eb8",
+      "historical_letter_present": true,
+      "task_checksum": "762f2aaba4dd1f3fe27a4406e7d740060689fb2f03e81dc1c267fcfc4abf7f86"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-29866v1-alt1",
+      "id": "2606.29866v1::alt1",
+      "prompt_sha256": "54486cc70e5ac7519d1a500c6a9d506ffdc4b998fec5c4d58e03437eac35a7f9",
+      "request_sha256": "8d8ce090a0133d01d013b1977dcf0491779caf6db0b5a71720287c658176f6ff",
+      "historical_letter_present": true,
+      "task_checksum": "7864d3e6dc145f55ac10d2e81c9950781e6082ff0a8600d257aa08ef08f738b9"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-26082v2-alt1",
+      "id": "2606.26082v2::alt1",
+      "prompt_sha256": "beec734a172eebb3e763a49ea12f7476dd38b0a94d5e36ff9a7cf25e8a539a84",
+      "request_sha256": "1b03f361b5c55f9685bef1dbe4e7a59a65bd62755651892e42ce5b2be56b0fd1",
+      "historical_letter_present": true,
+      "task_checksum": "2119b17458fb75de78ce36218404b84efd9892a224e72e7161c8f6f88f75e62d"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-29268v2-alt1",
+      "id": "2606.29268v2::alt1",
+      "prompt_sha256": "68de5e2798b8de7ff5d9bf6be097a2dcc93c89899d9f28a36670ec9890c24619",
+      "request_sha256": "5c9a1e9c228ba98722966327a372aa99445424c6c629824f4da66e9ef3078f05",
+      "historical_letter_present": true,
+      "task_checksum": "8c16dd186490d95978aa27a30862919baf3cda8b023a277e0b56af9cd9a98f99"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-19077v2-alt1",
+      "id": "2606.19077v2::alt1",
+      "prompt_sha256": "405b904e05dd9152630ec066109dcc27d03354f7fca2b7b2a74f8f562a42c760",
+      "request_sha256": "f72838983b2148f2c47b65b5188fc083ddd4e507665d21f8f2983379c0638534",
+      "historical_letter_present": true,
+      "task_checksum": "9a61714045bc5724fb0c1bf2a2e30d7b0018a0b7e1c76f1ed32e2884ae34d071"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-25857v2-alt1",
+      "id": "2606.25857v2::alt1",
+      "prompt_sha256": "f08a1687a32989da40080b6f585757861269b46c037f41afe6df9d9452505979",
+      "request_sha256": "d6f0e4f1badcb8a1c4c3cc7fd62f01d3442974172db97ad1eb9b133ba0867b3f",
+      "historical_letter_present": true,
+      "task_checksum": "30bc45d15d21b96aa4511b022e2cf79d08f5854b1657d557f3f3caf9692208cc"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-12659v1-alt1",
+      "id": "2606.12659v1::alt1",
+      "prompt_sha256": "911fe30c9402f3ea9266033d31c3763ed7e7ebe0a1237b54fabdce38d79b0767",
+      "request_sha256": "c364983197555bf30ac50f2be01a474510a71671598235cee07bfad2c5377fc2",
+      "historical_letter_present": true,
+      "task_checksum": "70842ed881c85faeb069d82b796f28b0bb549ff0d7732e691de081246c2e3774"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-30386v1-alt1",
+      "id": "2606.30386v1::alt1",
+      "prompt_sha256": "e434c211b3075986d77d31ab80951ffeb414208b472ca9af141fda8211a66c8f",
+      "request_sha256": "2f4d5276935fc50a63d714b493345782ac7ae4b1166df9182f3def290bed1120",
+      "historical_letter_present": true,
+      "task_checksum": "73c6e0a4a24ff05635db49272b277daa8f66e105b737217b83436756a856466d"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-29514v1-orig",
+      "id": "2606.29514v1::orig",
+      "prompt_sha256": "9cc9778042e75d9ef84e8dc95381c54a4063ec949430959da9059aceb1ef087e",
+      "request_sha256": "1d9d5a19229b81b6a289d09586134b6942c6c8feea767837f4a48d8e3c3cfc00",
+      "historical_letter_present": true,
+      "task_checksum": "c56aea4c1aa86b0e91c2009e12fb09dd7fe2c4f11528364cb322fd43e5808856"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-29353v1-alt1",
+      "id": "2606.29353v1::alt1",
+      "prompt_sha256": "89d95bdde9730bede78642df918c229da3b84a3eb25a789fa74f7a85beb710d7",
+      "request_sha256": "813e3e3810331378e756462b72cdab5309f61e7bcaea32421cafb69235477d5a",
+      "historical_letter_present": true,
+      "task_checksum": "d495f4b0aa22145cf048e00b8c4f757fa793c6815b2185b5b7a28754217f0bc4"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-29688v1-alt1",
+      "id": "2606.29688v1::alt1",
+      "prompt_sha256": "557a006dca0e3b92d25fefc7e1301f0033959a440f0cc18cceaf9e0a71d0f174",
+      "request_sha256": "37f1834665c05a195d8024e3ff0e4d1f7b8c25c6df75568cdcb00b9637e6a0b7",
+      "historical_letter_present": true,
+      "task_checksum": "7b5134ac6d6fdadf4cee0a879bddeec039558693fd1d12d30052de5e99cd354e"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-29397v1-orig",
+      "id": "2606.29397v1::orig",
+      "prompt_sha256": "59c5ec7ebf023b90f5aec31aca4028bef53bde50e1cc7780039fb9816a0ade40",
+      "request_sha256": "b9e55295da5782d6fcf2e044db849e7a938937c5e05f17ed257742c9a478be41",
+      "historical_letter_present": true,
+      "task_checksum": "0cb52a9854c55a76a8a6309ba3df4824f4996a408a8b6545464f01f77ce0f88d"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-31155v1-orig",
+      "id": "2606.31155v1::orig",
+      "prompt_sha256": "09e3a2bad8beddd20a63d3aa381ce353c5022d923598b4d34d2ac11cfb59d13c",
+      "request_sha256": "190890e1f381e608e3afeb91c6473f5417f90e80f40047b4c3c90ec52fde7983",
+      "historical_letter_present": true,
+      "task_checksum": "2648150c489cb1dcd0b866fd06a9764ed4aacb70a3deff3e45c48f6973a320bd"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-28244v1-alt1",
+      "id": "2606.28244v1::alt1",
+      "prompt_sha256": "5f89be2eb08ea21de8391fc3cf75861c297f59f1a62623578932398621b0a237",
+      "request_sha256": "806da0ae517dcac4502a0a2e49397bdf2e6eadf347b5d58baf2ef2b95df8675c",
+      "historical_letter_present": true,
+      "task_checksum": "223e8b62dcaeab1c719dbd8d508422654155995baddc7f3bca7ec1c617dcaa19"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-25560v1-alt1",
+      "id": "2606.25560v1::alt1",
+      "prompt_sha256": "a96105c810240b8bc29b98dbb7c1cfd7b8a10773212b9e7570c1d679bac7381e",
+      "request_sha256": "d6f5e284978a4592b3593e5faf134a8d4645c06c0acf7f1d975b8c579f236927",
+      "historical_letter_present": true,
+      "task_checksum": "4cf7eb16b4fbe3beb35809004c63bc4187fcbfdacc0feacf309e9e2a6cd44cdd"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-22088v2-alt1",
+      "id": "2606.22088v2::alt1",
+      "prompt_sha256": "f9bfefd431180a10930cbfe89e4de46adf0355c472df001edab61914c8fc76d3",
+      "request_sha256": "e7a5056bc6652c40b2af7fdb5489f78a1a54b8b0860653239018f92d2c96ea27",
+      "historical_letter_present": true,
+      "task_checksum": "e3cddf7be88ea0de2b53781d8368c7ec4fa77d5423b1c0696325428aff6a913f"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-23497v1-orig",
+      "id": "2606.23497v1::orig",
+      "prompt_sha256": "53178c97da1fa5f4addb76062e7ec3291fcacb9c4736300c25113590476fd694",
+      "request_sha256": "3747c67aa6a9ebd168c086d27738bdcd4fd70f950656fe22a2eae99a2c49256f",
+      "historical_letter_present": true,
+      "task_checksum": "49a01383fea5053b4fa6ec01293f9dd8c8b672858400da243b2d6eb61281d195"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-23225v1-alt1",
+      "id": "2606.23225v1::alt1",
+      "prompt_sha256": "24bc04255faa9e3fff951da44826857cd021264ebebe2f0287f5aba9ac3c07cb",
+      "request_sha256": "c3e404b1c94e9f1ca416c4cb8f768a83aa44ad439aa15a933e81f5fe924d6bad",
+      "historical_letter_present": true,
+      "task_checksum": "9b05e9e5987d697f0d5ce0d4772fa8207b8e09ff14c8db29cde3a59d6dcfd160"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-21583v1-alt1",
+      "id": "2606.21583v1::alt1",
+      "prompt_sha256": "7b0456c6f2be10791941b60628277b189c0b5af588137b2269285153bef2003f",
+      "request_sha256": "48e3177d5c609813f8543434c7ccc100cba1efba5e0151ac16bd9180e24f6326",
+      "historical_letter_present": true,
+      "task_checksum": "b8ec8245a59df8510227e974be7eff4c06fa30a4776cbb2b0c2e17f75f0f0f3c"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-22740v2-alt1",
+      "id": "2606.22740v2::alt1",
+      "prompt_sha256": "1ccd5e83d8d1e25d177c4b409bfee204f7ee498a98213bd1934278850d9c3f40",
+      "request_sha256": "3e55aaf1b42fc1af94a526234e67ee4612f5b108e0ee0af82f2f1fad838fa978",
+      "historical_letter_present": true,
+      "task_checksum": "4bf3cda2a89be125649938a53070feab8e92ccfa5b28ba4013dc6940cf15bd19"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-21748v1-orig",
+      "id": "2606.21748v1::orig",
+      "prompt_sha256": "1a51b67f708bfe57508875fbf74472bdbe1de3855a82545713cb1fc607d6868f",
+      "request_sha256": "4532799bbad2a6b440a38bdbad25b84fb4b37ad1ac49fbe833215a7eb108bf45",
+      "historical_letter_present": true,
+      "task_checksum": "0d4b9e1dc17eab84537d192e03fdac9392a3f15074f926906ba051e59018e91a"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-17720v2-alt1",
+      "id": "2606.17720v2::alt1",
+      "prompt_sha256": "506a70a19674c908fa565f7c2b784cba69cfcd11f02d7ae3fd3e22256dd4ff4b",
+      "request_sha256": "96b26841daa47f6608a27451837dc15b98740fbbd4d9e8425cc07c798250fb6a",
+      "historical_letter_present": true,
+      "task_checksum": "d1c3590499a563774dd9b5911ca0806074288651461e7c9a5852d1dfc559f316"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-28131v1-orig",
+      "id": "2606.28131v1::orig",
+      "prompt_sha256": "c34107241ccc9d773d6f1ab8d5664c8409428a3f18cccbddd74f0139200ec769",
+      "request_sha256": "3a37b5088f7dfbb55d3a3b7c172074d6182a552d29f1c3b43c7650de8507b83b",
+      "historical_letter_present": true,
+      "task_checksum": "f3f3170f166123ff887722193606e17f06989239cd0e03da8b822e4ba3909707"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-13199v1-alt1",
+      "id": "2606.13199v1::alt1",
+      "prompt_sha256": "28795b4205d38332e081dc924df5784dffc0ea8868f075b2f8c30bd1e6ed1790",
+      "request_sha256": "bb6a90c3dd58b2be87408f7c0a819c2e509e1134f347025b174b02caf1aad3dd",
+      "historical_letter_present": true,
+      "task_checksum": "80f42168960bab0835769c49f2c4d0b8e415c1fda8018bafabbc268dbf8df8b1"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-13619v2-alt1",
+      "id": "2606.13619v2::alt1",
+      "prompt_sha256": "5d86fba2a0f59f130a1feef7be1674b2fd7d0f15662b9e5106d327192f0891cc",
+      "request_sha256": "b5e4213dbfc87c9cd6a0e774cc28b62882ea36386c6bc96f2c827b19acb78535",
+      "historical_letter_present": false,
+      "task_checksum": "925e2089d129d476f4acb5b511e2c191ae6f156ed61e1ed0baadb8a574c700d1"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-11389v1-orig",
+      "id": "2606.11389v1::orig",
+      "prompt_sha256": "04c49908a81c21446713bb622300f9bea152beeabd18ffb73c399d6c71a2dc0d",
+      "request_sha256": "9ea4d84b29e7cdfbbbd23ea5a4ecde9aec615ff6c06dfaefc592c105873250b8",
+      "historical_letter_present": true,
+      "task_checksum": "0999dfee8e665975f362dc04131a77a39e7ef3b2c9e142ca7918c9893f337d6d"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-29730v1-alt1",
+      "id": "2606.29730v1::alt1",
+      "prompt_sha256": "28f9481f64a7f40e05ec179d47f50c4578fb9cb1f342038a9953e6eaf6c6291a",
+      "request_sha256": "e794d347ed81e5dbddccfb4ada965c31532ebef2aef37bb6252b49b6a143440b",
+      "historical_letter_present": true,
+      "task_checksum": "40e048e21483687a0b693edcb0bd91db8610fce937cd40f17b3f9fba0b894bb4"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-28211v1-orig",
+      "id": "2606.28211v1::orig",
+      "prompt_sha256": "87ee648975353f702281aef5721aac04214857812e87434f1bed91a58845d85e",
+      "request_sha256": "f06bb9848e208571b46533030838956a448ea0417e129157cdf7cd50bf64cd01",
+      "historical_letter_present": true,
+      "task_checksum": "f03343ca94a21100e1e7cccef50a989b92f4f40e90da3796ed57c76f71806202"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-31770v1-orig",
+      "id": "2606.31770v1::orig",
+      "prompt_sha256": "e07b7a4e77eab2dbb879b2adbb9dcb5015866e30f2143467635301ed9a782b9c",
+      "request_sha256": "4391a3affe403e372af668839fe9371f2ae93209230c88b9beda61602df0f8c8",
+      "historical_letter_present": true,
+      "task_checksum": "d31ef231f29d6ba45e3bdb1b3a7c99c86058a96f912e7e1e5b1e417b8b244e84"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-19863v1-orig",
+      "id": "2606.19863v1::orig",
+      "prompt_sha256": "4aaff8a6b97660ae0a1f680e6f385f6d1190db1967c0607b5f79be4567cf5da9",
+      "request_sha256": "8c462c0f2ed335d06914c2601968449883b7e5a187c9d79d516e15afc91549f0",
+      "historical_letter_present": true,
+      "task_checksum": "b7a7e2f2abcf05fed542a2f7fc11294200e63a5c05b573b162b4e3ba0a3a52e6"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-25726v1-alt1",
+      "id": "2606.25726v1::alt1",
+      "prompt_sha256": "7e27386f05a63ad7c4eb2310b7fd9df5ba0795023464e373f02a90c2fde5ae1a",
+      "request_sha256": "89c8cbe22c73f20136dcf4797aa8098ea161d3fb16f184a39882be687d8c1e61",
+      "historical_letter_present": true,
+      "task_checksum": "1bb3f1b9209800bfa1a41acfc84646a334b1fdbcb509b7407093807b70874544"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-23605v1-orig",
+      "id": "2606.23605v1::orig",
+      "prompt_sha256": "65bcafdb47f6e6a2fb784387c8e64f439cf5a285b855e0de9345d73faf83943e",
+      "request_sha256": "4f890ee5111637544c129a64254b0fdfc9d3dfa549001a70c0ea7ad118381d5a",
+      "historical_letter_present": true,
+      "task_checksum": "6d4ad38e6267e07b12ba2cea754df3736d666b295778f2723f25892716407ae2"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-23659v1-alt1",
+      "id": "2606.23659v1::alt1",
+      "prompt_sha256": "808e7067ca9e0de966509df166af89827832b44b220fe30bcd2e46b5b4b13c53",
+      "request_sha256": "a1dd2fa276504ee52ed2ae9368a33f1cb3353df8e58b758693b062df1621a35b",
+      "historical_letter_present": true,
+      "task_checksum": "17bb11041ee33e9cb92ffb10534f2ba12fef3cd6a5df467ea81ac32be0a9fe91"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-20884v1-alt1",
+      "id": "2606.20884v1::alt1",
+      "prompt_sha256": "4c103f1d5ef1607f62b69274100699c9eba14f52b1f997748228c60f911156c0",
+      "request_sha256": "027dbeb197f6f7a044c4e93d089f92d638b1432d739b2987d50ac5a82c25492d",
+      "historical_letter_present": true,
+      "task_checksum": "badc9cd1ab652e860abecc2ad24519850d92271500a61b0981a88b7397614082"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-17097v1-orig",
+      "id": "2606.17097v1::orig",
+      "prompt_sha256": "fa18a6a95e1c3018daddf2b7319b4be499a34cb7d5e34cf346e563b5beb8584a",
+      "request_sha256": "2c0cf275e02b3a97801cf860e981cb2e36e1e380c8cdddf6f2b4c424b914725b",
+      "historical_letter_present": true,
+      "task_checksum": "ece1d40927755217460bd18bd0d05720b224a0ecef42facdfb52f5448b409a07"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-13313v1-alt1",
+      "id": "2606.13313v1::alt1",
+      "prompt_sha256": "6764b4dba619b1c5d51800c92ab1eb2f931e3b0031812eea5b40c6dd13fd2cc6",
+      "request_sha256": "1aad0b0ec621a355834e168fe4c0aa52759bbd663bc7b6948e5b249cc92773c2",
+      "historical_letter_present": true,
+      "task_checksum": "b7286f435d6b17e6ce366e063f54a6020cdd359edf6a859c389d813b1dce9aab"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-15175v1-alt1",
+      "id": "2606.15175v1::alt1",
+      "prompt_sha256": "051210196ae6a630f2551f3877ba948bdf7d89cd33883324da357e2aa29c1f84",
+      "request_sha256": "ad9329a14bfb8b45a21b3766316ae0cff8b4edf26d63cb086ce3c7759cef9a90",
+      "historical_letter_present": true,
+      "task_checksum": "64c22a6d0272c0431ee21470264b3350bcd65bcd612083b31598ef677cd61b1d"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-12183v1-alt1",
+      "id": "2606.12183v1::alt1",
+      "prompt_sha256": "c0897126744530a7b70e939892fef8bf25d222148a21c810606eca57d9a004c7",
+      "request_sha256": "d139872e8af95d5fd0317bb8aa69046bd80f87fe62ab4964eb26cf696baccd2b",
+      "historical_letter_present": true,
+      "task_checksum": "271940d2135e99db40992cdd7a6ce897b9808b3c28bd411b488c5c6d92547cc9"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-12181v2-alt1",
+      "id": "2606.12181v2::alt1",
+      "prompt_sha256": "5739e080de0de366f0077df8333747fdbdcf485bc8b414b851a65eff84eb32c2",
+      "request_sha256": "c192aca4e139463ec4b59680487ddcfce81f2007517bb8d249b9a6636e9be09e",
+      "historical_letter_present": true,
+      "task_checksum": "41bcb1d45123da0262761f7024d726570e18bc37bd21c549ffefd5fbced395c0"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-18592v1-alt1",
+      "id": "2606.18592v1::alt1",
+      "prompt_sha256": "9ef83b60914edd967ba5ca531903a12c3d3b4f90e5a527bf84b600e909fb74be",
+      "request_sha256": "674e999f3c16108431360acf7abc9b465fb08e5f027511bdd0515a28e081ace5",
+      "historical_letter_present": true,
+      "task_checksum": "c8734a2ec5c87fa02f20e9d8716205b5af21bc7ab2496ae8a26939f1ba98506c"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2607-00181v1-orig",
+      "id": "2607.00181v1::orig",
+      "prompt_sha256": "8433089429fd867d96760c3144b59de8eff5bcfa6aaf321384e87b21b2c6a1a0",
+      "request_sha256": "d50744cdee8d18f406fb255e772fba146b31a532983d25a02f9ad321e371b0d1",
+      "historical_letter_present": true,
+      "task_checksum": "50d2bb73cf36ae187fd3273efdd509135986cc5c9d73348325cfcf1ed3b1a6ee"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-30213v1-alt1",
+      "id": "2606.30213v1::alt1",
+      "prompt_sha256": "a310f5faea6e0fbb79be63befad7717a6a96c36315353953aed02149bed3c2a1",
+      "request_sha256": "b5257a2b9df58473d4a5b199390a0a924d788fd4afb26839aaea915b65882966",
+      "historical_letter_present": true,
+      "task_checksum": "3a36a65cab187775a9d56ed5d55e5c4f499a8ebf497061de14911e6b9712b81e"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-29183v2-alt1",
+      "id": "2606.29183v2::alt1",
+      "prompt_sha256": "b795e54fcd733deaaa0472cef885fec367f2c36a2b47ccc7388860e125914005",
+      "request_sha256": "aa8914c479d2f984f232ea8ec392c5f8f1fe49b166bd8677ce175902321c866b",
+      "historical_letter_present": false,
+      "task_checksum": "8375d5664ee37e8ffae06e4a13d093816bc07453f54873c67cd69175462881de"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-30505v1-alt1",
+      "id": "2606.30505v1::alt1",
+      "prompt_sha256": "5f439e449a6ec12c851f9e811309a13b1001ee88becb464cb1e2b91b81f98be1",
+      "request_sha256": "1e18ffeb51ef4884aa524479a22ea9ea6cbade28e8089617f033155a0a96fa4f",
+      "historical_letter_present": true,
+      "task_checksum": "1da689a1a5b9a102c5fc083c31b34a862cc6c36a2785892e242eb9348b42cf4b"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-26639v1-alt1",
+      "id": "2606.26639v1::alt1",
+      "prompt_sha256": "578848793c39dc8d490413ce159d9ec79626824a9f39c3babb38a478d8677708",
+      "request_sha256": "5154bba4e2ceaaff04f7caf8e378c4c4dc9f77d72ba857b5d50bd8f15eceea75",
+      "historical_letter_present": true,
+      "task_checksum": "e8cbf8a5000b8d40e1a301956d8288243e6b638d59d67d60ddc936a04541e6f1"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-24555v1-alt1",
+      "id": "2606.24555v1::alt1",
+      "prompt_sha256": "72a9d52cd46eda3bc66137d341e9454a782300e7de79b746750069d777e0c8ea",
+      "request_sha256": "95866a6b87e41076274016e6057337e617931794f1bef22d874aa770717030a0",
+      "historical_letter_present": true,
+      "task_checksum": "5b55b970404f47c2708616442a4b237a092098d7c7a406ac4dd7aa5b521567b0"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-24268v1-orig",
+      "id": "2606.24268v1::orig",
+      "prompt_sha256": "6a88047b5b5931db7886c8cd45b30ed809eebe14583e26104fa351671d8dbedb",
+      "request_sha256": "1b0d6f186c538b8ebaf46b17cf42826dde90e073730815c0294b4a2981aa8055",
+      "historical_letter_present": true,
+      "task_checksum": "5162a03b2e8c549a29119b5410db5bcc718246df14458a687153a534a36407d6"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-26950v1-orig",
+      "id": "2606.26950v1::orig",
+      "prompt_sha256": "e9965b6df6ac3291b7665cf9a00cf1870704cf43c6fcd49983d90c633c07de33",
+      "request_sha256": "655f883a1349906d0207cd63219de498536f8c1f6e857b4d8c829f431d6e8074",
+      "historical_letter_present": true,
+      "task_checksum": "d8c2e0c0a0e196295e31eca27176f5162ce4fd60584dc4a86d1d36bc910d8802"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-21958v2-alt1",
+      "id": "2606.21958v2::alt1",
+      "prompt_sha256": "a94dcc4110eb68937b2de8af2bcf8f5becfcecb7aeac4f702c3f0abeb73a6248",
+      "request_sha256": "586bc1754b69e1e74857baa811681fce9c8e94f05b27391fefdd73a0638519a0",
+      "historical_letter_present": true,
+      "task_checksum": "69c68e8a86de3c6b571ea34e1e6151acb09b608c8c392265744cf32d649884b7"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-22134v1-alt1",
+      "id": "2606.22134v1::alt1",
+      "prompt_sha256": "7152aed66270f0ebfb05e2b7ec26789c7d8b6d4668abd456d1ae30b4dbef749c",
+      "request_sha256": "8f2e113faac9afec6b030112703fe13d3ffe9c32d7243aaea5524d66660a225a",
+      "historical_letter_present": true,
+      "task_checksum": "5e165780e5502cbb36d5cdb97ed8316976a5fb9fbfe743fbe9d476452ba59272"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-19800v1-alt1",
+      "id": "2606.19800v1::alt1",
+      "prompt_sha256": "f3adf2a8a304605e4b7668029d08d1650898cd6432b83460b4cd09e1949e0485",
+      "request_sha256": "ff29abd91e81c36648ae2b5e38259d8f4f4ac0b6f98d8683d657a7ccc9cbddd8",
+      "historical_letter_present": true,
+      "task_checksum": "8a4f582fe6c021c69951d367cc3bc6c830075f6afd240eacdd18a3343363113f"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-15729v2-alt1",
+      "id": "2606.15729v2::alt1",
+      "prompt_sha256": "738385ac18e366fe85e1d5a5479c49af94575aba4f9f09894f9e669f33e36298",
+      "request_sha256": "798fdab56e2d0543129c77d2438ec2445249410c9589347409575bdbff2d5e6a",
+      "historical_letter_present": true,
+      "task_checksum": "f6b2cf3783ca823271fbfe471a073df795d3e9cb812f7aabdd76b09dfd6a0fd5"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-15318v1-orig",
+      "id": "2606.15318v1::orig",
+      "prompt_sha256": "4151dd5324600a0f5a5992185950519a4385a90171af485a45acc47979c5625a",
+      "request_sha256": "c650927ec47c57d2e70a3e34b74b7458b83016e60cd40f1c68979c5e49323e5b",
+      "historical_letter_present": true,
+      "task_checksum": "bea986e1815376eb3013e0bd42a43a3602d2e1fa3d7cb054a6607a326e4dee78"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-15541v1-alt1",
+      "id": "2606.15541v1::alt1",
+      "prompt_sha256": "0037a4a236d824652561d5926fc5261c91527e098541d355374b11c78de4d885",
+      "request_sha256": "5a72375ec4f4e9dac312e6bd1b0fcbd9d03a26fcf855f5c65d00bc36b06d01e4",
+      "historical_letter_present": true,
+      "task_checksum": "026b33c79054073558fc6f867b7cce935c3a1847269d69c206af44dc32e49d3c"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-13271v2-orig",
+      "id": "2606.13271v2::orig",
+      "prompt_sha256": "1ede1502c92c10990a3506aa2baf127df23b7d8faf3e5bf57b984b41c10e4f90",
+      "request_sha256": "6d028a9950d3caafdec9280a66b6476fe3d95f1ff1ab178ad9900394329313f5",
+      "historical_letter_present": true,
+      "task_checksum": "acd0989ebe255b2fe7830cdd61e2e69f5c2600a799b42c6c3375c4817e5f970e"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-30046v1-alt1",
+      "id": "2606.30046v1::alt1",
+      "prompt_sha256": "7d54317c02baa2d7060fdadcb5bb866ac423e9f873fc431995b323a0f018a2ba",
+      "request_sha256": "e959bada7512a9e6476d4d33d147df0a9c76c23c47140d1ed186ba27cefd7ef9",
+      "historical_letter_present": true,
+      "task_checksum": "ce9b2b9f3ff5b6e27393568ccab8aa376b6ae35a85e001d8c9a314fc68b53453"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-27485v1-orig",
+      "id": "2606.27485v1::orig",
+      "prompt_sha256": "f0870cd2f9c5aae69375f3e05c199f87704c881ea9fa5e6691ca53e7e4ae6a88",
+      "request_sha256": "c5b2ed3800dc484d9e79f070d0d0b5908d60886994c2ed5c7bd88413e77a5fca",
+      "historical_letter_present": true,
+      "task_checksum": "4730637f222c26432d2cacf1bc778dc454c10c06e55cac40d27e97b577b4c775"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-30008v1-orig",
+      "id": "2606.30008v1::orig",
+      "prompt_sha256": "756b84ff004099bd140c895bcb85c05cf2c277253b6de31823778156dc4f7894",
+      "request_sha256": "51695800464cd6102cadc642e4a2e627247b81925c8e382f589f37ee0b722534",
+      "historical_letter_present": true,
+      "task_checksum": "22df2cd4790e0affd0e11932d17a34daea0ffd964138b2bbc262c690d6631f9c"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-25976v1-alt1",
+      "id": "2606.25976v1::alt1",
+      "prompt_sha256": "beb9d4b9c388bab0709fc3fb21343252b1231f11ad226968aa6a14a3fbf54345",
+      "request_sha256": "6afaaf9755e0ae64fa0a49434159194ef87b1ecc84a1fe536dc5732b491c21c0",
+      "historical_letter_present": true,
+      "task_checksum": "2ce3d1eddac72c9eb27f43b150a062972166c118ab82953a6be96c5dc332657f"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-27197v1-alt1",
+      "id": "2606.27197v1::alt1",
+      "prompt_sha256": "54c79c3f6bfd17023d973c2119f62249d4d6139cf7fcd6ee75fd768223da4070",
+      "request_sha256": "e6e49418d10c9482d9fdaa835fe89002ff1e7308c9a4ada67a97fe8bd0f2db85",
+      "historical_letter_present": true,
+      "task_checksum": "5d386519c52335cb426abdea779ca4d32fa32c56087fe78b14c7a43764ea6231"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-27851v1-orig",
+      "id": "2606.27851v1::orig",
+      "prompt_sha256": "0b81d9ef16f93d0ae315b6c961c2e81146268615d938711242e81f3935556b64",
+      "request_sha256": "1b764ca9b8984f9cda4d68bbb00a2bd4a5ef530b505aee19c0b2243ef00bca76",
+      "historical_letter_present": false,
+      "task_checksum": "a442bc9a1c4c1bc9f1cc86c9dadc2fe4cb957e3b5772dd2a22f05066f0c0d561"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-27170v1-orig",
+      "id": "2606.27170v1::orig",
+      "prompt_sha256": "f01f0438e5f1afa90294d668a16eae52c6b8b639506dfa997461e3980c8b17aa",
+      "request_sha256": "2bc70db8e8fc55a7d35760ba32a7fb56c7b5029984029580ea03dacc5fa0747c",
+      "historical_letter_present": true,
+      "task_checksum": "add13daebc540e2f1a3ff880d36f9887959649d3af87bd7b6fce68f8c9d53ff4"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-24733v1-alt1",
+      "id": "2606.24733v1::alt1",
+      "prompt_sha256": "719a4f52a11eea0bf32ad95473d2094fa4c46c60daec4ef83d9115bb3732f83b",
+      "request_sha256": "f32a11877803dcfea2501666fbe67e30f8b44a084ebac532755c5b7245eca88e",
+      "historical_letter_present": true,
+      "task_checksum": "6b4c34a5a1ee25c44f0068c252d924cebc42f1086657a68d5722f5818c71fc23"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-23383v1-alt1",
+      "id": "2606.23383v1::alt1",
+      "prompt_sha256": "77728d8121821b4470464180c02f28afd7bbf8681836225605b21120720efb57",
+      "request_sha256": "3f895554b41b50f45d866afd032fb5165bf0f4e2cedb212252f00811b01b0b5a",
+      "historical_letter_present": true,
+      "task_checksum": "db280a66be5401379a3ff1c85d2b2d73fa823ddf075965104e2da0c5cea1dfb2"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-23422v1-orig",
+      "id": "2606.23422v1::orig",
+      "prompt_sha256": "e12f2ca7178da31a74fb26bf04892268927f5695be64f47c458dcb5afe6785e9",
+      "request_sha256": "a33c186272d0221ecf8e9100b809f5ab85a42e4000f87a5c781be026b9fbcad8",
+      "historical_letter_present": true,
+      "task_checksum": "806437400b63502467540714b7d4abe6629429b0c708846593fed2ba6cfcd8f3"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-23272v1-alt1",
+      "id": "2606.23272v1::alt1",
+      "prompt_sha256": "08e35db9bcbe1fbf0393ba314a2747656dac630bece440fbda1db6e28bdc9a3b",
+      "request_sha256": "687e1679bce032cce657ddfb1e40ae51991a5b4ab0b3d2ebc83d29b3c9edd201",
+      "historical_letter_present": false,
+      "task_checksum": "ffa2a82522cdb1abe3db8b27fe01b15e576e53979982887d58f09cf7e3a588e5"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-18440v1-alt1",
+      "id": "2606.18440v1::alt1",
+      "prompt_sha256": "c87367c46b477d3d43ba2ae3f29a0a2a9aaf30aa23aa13e919aabbdc19f497ee",
+      "request_sha256": "999648ad184bec2e50ad5f2b1533499ff8289660253515a89bc514059bdb92ae",
+      "historical_letter_present": true,
+      "task_checksum": "71efc33c98391b57973eea556173e90915e475ec76b6b92113c2006aef8dfddb"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-18407v3-alt1",
+      "id": "2606.18407v3::alt1",
+      "prompt_sha256": "f6762557574351f2a3961566d3a4ab18f4b53134ef9231424626b2e4e4eeea42",
+      "request_sha256": "9ea035cc7f7bbe842ab3efeb3788db93c30c1e4a9d2871d51fcbcd1dfb2f71b8",
+      "historical_letter_present": true,
+      "task_checksum": "4268baeb56348c1886395708669fe28cb9f04989834f7c622738388a37b5d1c7"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-18211v1-orig",
+      "id": "2606.18211v1::orig",
+      "prompt_sha256": "f993969140af2c2db1d098fc2069c56f7ea54ee87e5effea3de6e2d5ef9481f9",
+      "request_sha256": "08d5548b787572a0a5b250f02917112f45d197f08904993caa2c061dbf1fd957",
+      "historical_letter_present": true,
+      "task_checksum": "63aff534266f53a05aee37ea08b2966f310e85f25cc201c137ca2bd034b1f09f"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-13122v1-orig",
+      "id": "2606.13122v1::orig",
+      "prompt_sha256": "eea1dfc84150c9afdcd45f4fce60c0062c95b5d10a5b33c59daccfb4410bbef6",
+      "request_sha256": "fcf4b0357edd4cd40dc8f975123da09e72575a1dae54bf6f51d7f7341aa9e039",
+      "historical_letter_present": true,
+      "task_checksum": "f309249916cd700e8b449008e543efa881abdf6b28c9481c096d62eeeba5de61"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-11707v1-alt1",
+      "id": "2606.11707v1::alt1",
+      "prompt_sha256": "3f633199d33ef15aaf8f0b48957d2e1dc67642b029c2964e7b178492a0b8e1cc",
+      "request_sha256": "f9b022361c919f6b7ac63827962ef43d16a7d807412627f6cffb6bf512b349b3",
+      "historical_letter_present": true,
+      "task_checksum": "4b13770457853a06a0378e7bbd80510bce4b04891d4942cb68e80c5ae000206b"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-11899v1-orig",
+      "id": "2606.11899v1::orig",
+      "prompt_sha256": "a96ef10ed1132cea870ff0ddd4f150873f80b4b4ec2fc69c6d360eaf2d96cdb2",
+      "request_sha256": "8f2140fbb7470f802811dfe30ea23273706669692b97f334a77910a9c7940ffe",
+      "historical_letter_present": true,
+      "task_checksum": "99197f1d871aeb14c660975479f8d3e4ec66505a4ee69f5c009a7eef4d43a7d6"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-27890v1-alt1",
+      "id": "2606.27890v1::alt1",
+      "prompt_sha256": "24ce9d46de1fad9c1e9cd36637004c8ef93ebed4b3e0d8d942dc7e8f4caff3b3",
+      "request_sha256": "9238f56c609467fb5f0931d2a6912775d347f032564511dce272817a362522b3",
+      "historical_letter_present": true,
+      "task_checksum": "7ea0cdfe07d0861750fb17c0cbec82bd4f65d04ebd264b2f4d338e6d3b017436"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-24341v1-alt1",
+      "id": "2606.24341v1::alt1",
+      "prompt_sha256": "3c4427651cc7fbdb58546866457f146482e037613e7badac22f87ecc3fe4ffef",
+      "request_sha256": "bfd60d7ddb465f06cbf6f629e5d6da5ba0c6732fe0e4eb7b246b84848c11e190",
+      "historical_letter_present": true,
+      "task_checksum": "e60a4195cf2451f2d981959009a77e344c6cb50513865bc83d6c6576e035c9b0"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-28860v1-alt1",
+      "id": "2606.28860v1::alt1",
+      "prompt_sha256": "f5217f8d6af062a67d1da6588563e2b981d87e55b40041207dfa02b8ed4ab511",
+      "request_sha256": "4fabd38463b3db3a7b115d76f9c242b608b25bf6f33b4c2a5b4f90679a10c1a8",
+      "historical_letter_present": true,
+      "task_checksum": "caa6f61ba7dbc927036fa7ed043e90fd1c477e599f154a2b255114b5edb27781"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-19806v1-orig",
+      "id": "2606.19806v1::orig",
+      "prompt_sha256": "0b2bf4ae6d6010ab49736261cb1ef30694a075645ab7c5e63d7810d677c4faf0",
+      "request_sha256": "859ffad75265181442492c09ebd26f2d93d2adab87590a0b188382707fef74de",
+      "historical_letter_present": true,
+      "task_checksum": "bcef5f0414e77ad277dc37089257894bd560604a66d6d096015304fe68c4059e"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-16571v2-orig",
+      "id": "2606.16571v2::orig",
+      "prompt_sha256": "70f4603a914f6d4575dbbdeca0445688826e3cc45a47518d3e8d0e2eb25e62ee",
+      "request_sha256": "bbe629a05b9d6dff3473177f7ed45e1883c9129bc66e0cd6b6cdf4eaf25e1e7b",
+      "historical_letter_present": true,
+      "task_checksum": "e42ea9465b2ed0541462e55b4c993be0ebfb10422a73f1990f7262af7f766f66"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-19742v1-alt1",
+      "id": "2606.19742v1::alt1",
+      "prompt_sha256": "17d199d0e7046cbd334d3abcfaa21e66b9f2e0b95087d9761c7b951b9f7e807d",
+      "request_sha256": "ba820a5804a1acf1c3f0fba9b077dd4eca7d37f9850ca13be59b6744ec2f6fba",
+      "historical_letter_present": true,
+      "task_checksum": "9b952657a47a5f3650b80a7f53494113ce468f6cbfa42ac5eb8018e73e64284a"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-12178v1-orig",
+      "id": "2606.12178v1::orig",
+      "prompt_sha256": "2837ca872e5565698b2b9aea21460c2bb8996214de3dbd61967c85ac0c56013d",
+      "request_sha256": "b4ba73f865101a4e885d703d27d4e51ae6d3171ee356f37259499b55462968ef",
+      "historical_letter_present": true,
+      "task_checksum": "eaf4aa0ead372c6db65829999577f3708cf5172599c15443189a2ff1d2304a3e"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-12194v2-alt1",
+      "id": "2606.12194v2::alt1",
+      "prompt_sha256": "85855136597bc3c9816fb13511ca7fc5a03fd8d5e26ad694d65dfe4cdb3fd8f9",
+      "request_sha256": "e9d55b819b3facfc3fe2bb5e7d371b3e882c4d21a5a91b40124ebb0772d95d56",
+      "historical_letter_present": true,
+      "task_checksum": "f03d236d8d621a9922ae80ddf5ededbf844a08796c4ff4b6623f546b5f0c9010"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-12037v1-alt1",
+      "id": "2606.12037v1::alt1",
+      "prompt_sha256": "fdaf67abf7a2849d72e740a1733a4e95a0e33da24515c102b5cb3467e19d6b5e",
+      "request_sha256": "a6051ff1b9db688ff032dfb28e06bc1f8a7ac7c309a338caf2a136db53ab151b",
+      "historical_letter_present": true,
+      "task_checksum": "948f8c73f2c0d3bfa268a824845eea5c8c1fbece115c9c9ff0a9eacb70f3c934"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-11301v1-alt1",
+      "id": "2606.11301v1::alt1",
+      "prompt_sha256": "ba9e1fd947512afaa40ddbf3b221020f6c05e9747ee9963b801e3d3393292637",
+      "request_sha256": "6f03b728a2ddde7fa33fa9253552b574af4d9bd8b933fdbeeb664c09aef73ae6",
+      "historical_letter_present": true,
+      "task_checksum": "8d6ad0a558ba6b581c350e0b525aeea1214930da855597b9bb67c7b98a796467"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-30055v1-orig",
+      "id": "2606.30055v1::orig",
+      "prompt_sha256": "19dff9cec0a180b8d0780993627635593874f17c2409cdffe3c0abc37c226a96",
+      "request_sha256": "ed3c300d21872c7fdf62cca4755086fa7a358a3e9ec25f50d7e57e0306ddb55e",
+      "historical_letter_present": true,
+      "task_checksum": "360ece95188b4b8e0ef9ffc8e256306d2467b3d4b31ad1496a319326ca1ef43d"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-29523v1-alt1",
+      "id": "2606.29523v1::alt1",
+      "prompt_sha256": "4575d1e4a3bb24de37a81c19c7d31daf47a7bae73fe36d4fe5609a7cb068bcb4",
+      "request_sha256": "ab12e6dd61a5ef6f955dd78210436875576a7f611690aa58ccc5abf1ee49ebb2",
+      "historical_letter_present": true,
+      "task_checksum": "48b55168cd82700f907f810b719329f71a5f75dfb33fa4f54bf5ff2a93555c2e"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-27647v1-orig",
+      "id": "2606.27647v1::orig",
+      "prompt_sha256": "2770cca28a9b79d4d6686a0be2be0ae9e435caa9e6b7fefac010cf8b31139b08",
+      "request_sha256": "f77a764cc0b2489289e8c173ce91d28f325565a6f9c40e6651b1f6a7df9228fb",
+      "historical_letter_present": true,
+      "task_checksum": "d398012199f1c5e5e1c486ab5e71791f193a87df9a5f958245203df41d70ccde"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-24425v1-alt1",
+      "id": "2606.24425v1::alt1",
+      "prompt_sha256": "4accc78e92d55cf329c8f017a3dcc1f784fc34501599a4ffc676fc39fdff3b54",
+      "request_sha256": "c0bccab5d4a4c73bb3667e72544d5ac78613f521f537e2590349303fcfa53fb0",
+      "historical_letter_present": true,
+      "task_checksum": "ec61d59f9669ca554de5d3ba225afaf618db03ed4cc90b08073fac2d93d03a17"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-22368v2-alt1",
+      "id": "2606.22368v2::alt1",
+      "prompt_sha256": "f844983a560c6aa0ed939029e69310a52cdf7a2000cf28b4f85de1788228651c",
+      "request_sha256": "6266c09caa1f37adb15c862c5e2e6e3651b3f3c7b1ef17b1d7662646e306c685",
+      "historical_letter_present": true,
+      "task_checksum": "ac75f2a7c1724f81bfc18f9e2d414a802476b54153728405c9ef70a7579400d3"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-22064v1-orig",
+      "id": "2606.22064v1::orig",
+      "prompt_sha256": "ee941a5850ecabb136bf621ad0b6443b8cbc847b4bbaadac25c721c0893de350",
+      "request_sha256": "7edec67f505ecbc2c275e55215133056fea6e8ead4c551ab4947070c8a223be7",
+      "historical_letter_present": true,
+      "task_checksum": "042046a39618cbe57d1f3a4aaccad12f8211c74eaecd0124579de52e28fdcb9d"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-18298v1-alt1",
+      "id": "2606.18298v1::alt1",
+      "prompt_sha256": "e57af996a17396e0bc6b866c31163d07701dd8f234afd242cc82e9a4e31d7694",
+      "request_sha256": "1e874294b08698302d335b600d3d52ad519a4cff7d33610005dc8ddeae557bcb",
+      "historical_letter_present": true,
+      "task_checksum": "413c0ab0e315643877192b38ed554c5812332d66c94ad00f541bd695f6b77682"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-17335v2-orig",
+      "id": "2606.17335v2::orig",
+      "prompt_sha256": "63ca467f0026eb78aeffddfc7bd0a99bffd4ba35ea02972349d29a8fcdac644f",
+      "request_sha256": "fc4d4741a1869356846abd556e71734ec28208fa60aa4b57a0b2d6970da42883",
+      "historical_letter_present": true,
+      "task_checksum": "83292381534bfc830410104750d176dc893f77215ac454a24389184cf1659a6a"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-15556v1-alt1",
+      "id": "2606.15556v1::alt1",
+      "prompt_sha256": "a74a593495a4abcfda6ed94f6cf5aa9deaf192476499c63de416545cf8f33e11",
+      "request_sha256": "e291fd5823ddf0fa8dac6851471f83ba9ef9165b69d0718816cb825522e0d1cf",
+      "historical_letter_present": true,
+      "task_checksum": "e379f9e5952e7abdbeac5bdb3687552280aed5f6bccb8e1d03dd7a4e2d3070c5"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-14339v1-orig",
+      "id": "2606.14339v1::orig",
+      "prompt_sha256": "ab024cf7ab452ff3c5deda498499ba989f625e4354af3ac49d439a8c2eb07c41",
+      "request_sha256": "ce53152d4e874df33afbfda8421d31dbb738d2466be0890d5920dbe181cb23e1",
+      "historical_letter_present": true,
+      "task_checksum": "3051f8781ca06f843da1ba17eca3b22f12fa9405173e809e61fb440d8cb3c97f"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-15256v2-orig",
+      "id": "2606.15256v2::orig",
+      "prompt_sha256": "8e5130088414365ea20c5ee8effde6d3161a00324edf3eb0db69b46811bdd239",
+      "request_sha256": "b09afe74dce7924aec188acf0d8e7ea1d3e703635bb65432192265c31f4cb46c",
+      "historical_letter_present": false,
+      "task_checksum": "c24150ca25aac08b76d222beb282f5ffd3afe757c8aa451538f9678d9ad7de6c"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-15451v1-alt1",
+      "id": "2606.15451v1::alt1",
+      "prompt_sha256": "976044f90fc48f0515b8071a18e7f130b4908ac343fd17627f3f8c5684531583",
+      "request_sha256": "021afaf525e572fd867d0ca68ef33eeda1401dfd66e253b3254d89bb55362052",
+      "historical_letter_present": true,
+      "task_checksum": "63ccdb998e356037c0a1fa8a36cc9c8be22eeb4824a818967937253eee765989"
+    },
+    {
+      "task": "livemathematicianbench/lmb-2606-14550v1-orig",
+      "id": "2606.14550v1::orig",
+      "prompt_sha256": "322eaae52788ccf0f41a95d54d543d87fa47888ccf5320e1c18d83f0b8c4b73d",
+      "request_sha256": "367d984f36ef19951a173225c0303f81d92b24508d764337cd2f73364be76653",
+      "historical_letter_present": false,
+      "task_checksum": "66498caa61d250b2205ecaae93850548dfeefaca5e3cd556e387d9ce35afda39"
+    }
+  ]
+}

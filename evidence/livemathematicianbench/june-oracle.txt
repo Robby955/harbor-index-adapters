@@ -1,0 +1,19 @@
+  116/116 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:06:39 0:00:00
+livemathematicianbench • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│    116 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │   116 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 6m 39s
+Results written to jobs/june-oracle/result.json
+Inspect results by running `harbor view jobs`
+Share results by running `harbor upload jobs/june-oracle`

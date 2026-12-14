@@ -1,0 +1,3 @@
+june-oracle: 116 checked, 116 reward 1, 0 reward 0, no errors or retries
+control-nop: 8 checked, 0 reward 1, 8 reward 0, no errors or retries
+control-replay: 5 checked, 2 reward 1, 3 reward 0, no errors or retries

@@ -1,0 +1,13 @@
+test_answer_precedence (test_adapter.Tests.test_answer_precedence) ... ok
+test_invalid_answer_files (test_adapter.Tests.test_invalid_answer_files) ... ok
+test_overwrite_and_link_protection (test_adapter.Tests.test_overwrite_and_link_protection) ... ok
+test_refuse_bad_data (test_adapter.Tests.test_refuse_bad_data) ... ok
+test_reject_unknown_and_duplicate_ids (test_adapter.Tests.test_reject_unknown_and_duplicate_ids) ... ok
+test_selection_is_label_and_row_order_independent (test_adapter.Tests.test_selection_is_label_and_row_order_independent) ... ok
+test_separate_verifier (test_adapter.Tests.test_separate_verifier) ... ok
+test_shuffle_and_exact_transport (test_adapter.Tests.test_shuffle_and_exact_transport) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.034s
+
+OK

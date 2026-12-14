@@ -1,0 +1,40 @@
+{
+  "job": "control-replay",
+  "agent": "offline-letter-replay",
+  "trials": 5,
+  "errors": 0,
+  "retries": 0,
+  "reward_sum": 2,
+  "results": [
+    {
+      "id": "2606.12181v2::alt1",
+      "trial": "lmb-2606-12181v2-alt1__AsXLneD",
+      "reward": 0,
+      "digest": "sha256:1dba307012e83203c3f4d72cde77c6140fc44f0e49ca4507381cdbf5286e0f38"
+    },
+    {
+      "id": "2606.12659v1::alt1",
+      "trial": "lmb-2606-12659v1-alt1__JvSR7v6",
+      "reward": 0,
+      "digest": "sha256:15b77a6d137dd9072cf688802aac70801aa87eac4537d180669781e68a2c86a6"
+    },
+    {
+      "id": "2606.13199v1::alt1",
+      "trial": "lmb-2606-13199v1-alt1__5ZKy6tS",
+      "reward": 1,
+      "digest": "sha256:9fc1392d6d64242780c9054a8cf2b833754d2437992aeb55beba440d7e75a853"
+    },
+    {
+      "id": "2606.27066v1::alt1",
+      "trial": "lmb-2606-27066v1-alt1__Rr5Wb8P",
+      "reward": 0,
+      "digest": "sha256:cc8a77b80cf8afec412bf8d1eb23196b3a485ebbaeb7c0909fe4232e59ea6c6a"
+    },
+    {
+      "id": "2606.28211v1::orig",
+      "trial": "lmb-2606-28211v1-orig__STNGMV7",
+      "reward": 1,
+      "digest": "sha256:18f26546598697224d37bc45764a3579226f49304cefd2d7271f77904e1039b5"
+    }
+  ]
+}
