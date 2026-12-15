@@ -1,13 +1,17 @@
 [
   {
     "adapter_name": "livemathematicianbench",
-    "adapter_builders": ["Rob Sneiderman (48200016+Robby955@users.noreply.github.com)"],
+    "adapter_builders": [
+      "Rob Sneiderman (48200016+Robby955@users.noreply.github.com)"
+    ],
     "original_benchmark": [
       {
         "split": "202606",
         "size": 116,
         "harness": "llm",
-        "supported_agents": ["None"],
+        "supported_agents": [
+          "None"
+        ],
         "adaptable": true,
         "notes": "June hard set from hendrydong/livemath-v7-2603-2606 at 9484874c918ce53b23f2195a27edcd78361369f9. Original evaluator at LinyangHe/LiveMathematicianBench 524d8fdc5a987c9d43948ccdbd7d76ba03fbd970."
       }
@@ -16,14 +20,18 @@
       {
         "split": "202606",
         "adapted_benchmark_size": 116,
-        "parity_benchmark_size": 0,
-        "parity_sampling_rate": 0,
+        "parity_benchmark_size": 8,
+        "parity_sampling_rate": 0.06896551724137931,
         "registry_benchmark_size": 0,
-        "added_agents": ["lmb-single-turn@0.1.0"],
-        "parity_matching_agents": [],
+        "added_agents": [
+          "lmb-single-turn@0.1.0"
+        ],
+        "parity_matching_agents": [
+          "lmb-single-turn@0.1.0+deepseek/deepseek-v4.1-flash-1214"
+        ],
         "parity_unmatching_agents": [],
-        "parity_costs": "$0.30–$2.15 (estimated API cost for 58 proposed calls)",
-        "notes": "No model trials yet. Proposed sample of 8 questions, two per prompt-length quartile. Five disjoint questions for the initial sanity check."
+        "parity_costs": "$0.136288",
+        "notes": "Independent run before plan confirmation. Two questions per prompt-length quartile. USD 0.105090 for 48 measurement calls plus USD 0.031198 for the separate five-question sanity check on both paths. Registry publication pending."
       }
     ]
   }

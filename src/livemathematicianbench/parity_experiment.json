@@ -1,0 +1,40 @@
+[
+  {
+    "adapter_name": "livemathematicianbench",
+    "agent": "lmb-single-turn@0.1.0",
+    "model": "deepseek/deepseek-v4.1-flash-1214",
+    "date": "2026-12-15",
+    "adapted_benchmark_size": 116,
+    "parity_benchmark_size": 8,
+    "number_of_runs": 3,
+    "notes": "Independent comparison prior to maintainer confirmation. Accuracy in percent over three paired rounds on eight June 2026 v7 hard questions, two per prompt-length quartile. Five disjoint sanity questions excluded. Both paths used OpenRouter, DeepInfra FP8 only, medium reasoning effort requested and max_tokens 65536. Harbor 0.28.0 at 6b3b66fc9ee9fd28523931a008284630bd07d635. Paired round MSE 0.02083333 on [0,1]. No measurement errors or retries. The original runner uses the pinned upstream functions without Azure setup. The shared Hugging Face repository was over its file limit. PR 368 links to the verified records and reproduction scripts at https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/tree/b1185d153cf7700b3246970608fb26446b5e2cbd/adapters/livemathematicianbench",
+    "original_parity_repo": "https://github.com/Robby955/harbor-index-adapters/blob/21b71edf77598e867baee043af0b312987690da2/evidence/livemathematicianbench/proof/native.py",
+    "adapter_pr": [
+      "https://github.com/harbor-index/adapters/pull/101"
+    ],
+    "dataset_pr": [
+      "https://github.com/harbor-framework/harbor-datasets/pull/371"
+    ],
+    "parity_pr": [
+      "https://huggingface.co/datasets/harborframework/parity-experiments/discussions/368"
+    ],
+    "metrics": [
+      {
+        "benchmark_name": "LiveMathematicianBench v7 June 2026 hard",
+        "metric": "accuracy (%)",
+        "original": "33.3333 ± 4.1667",
+        "harbor": "41.6667 ± 4.1667",
+        "original_runs": [
+          37.5,
+          25.0,
+          37.5
+        ],
+        "harbor_runs": [
+          37.5,
+          50.0,
+          37.5
+        ]
+      }
+    ]
+  }
+]
