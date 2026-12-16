@@ -1,0 +1,17 @@
+datasets:
+  - path: datasets/cmt-benchmark
+
+agents:
+  - name: oracle
+  # Replace the oracle with the no-answer control to check the verifier.
+  # - name: nop
+
+environment:
+  type: docker
+  delete: true
+
+orchestrator:
+  type: local
+  n_concurrent_trials: 4
+  retry:
+    max_retries: 0

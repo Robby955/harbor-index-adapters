@@ -1,0 +1,313 @@
+"""Offline request fidelity and agent-boundary tests. No model requests."""
+
+import hashlib
+import json
+import os
+import unittest
+from importlib.util import find_spec
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, patch
+
+from cmt_benchmark.adapter import SYSTEM_INSTRUCTION
+from cmt_benchmark.single_turn import (
+    OPENROUTER_URL,
+    PARITY_PROFILE,
+    ConfigurationError,
+    completion_options,
+    make_client,
+    request_for,
+    request_hash,
+)
+
+PROMPT = " \n  Find ΔE.\n\nKeep this whitespace. \t\n"
+INSTRUCTION = (
+    SYSTEM_INSTRUCTION
+    + "\n\n"
+    + PROMPT
+    + "\n\nWrite your complete response to /logs/artifacts/answer.txt.\n"
+)
+REQUEST = {
+    "model": "local-model",
+    "messages": [
+        {"role": "system", "content": SYSTEM_INSTRUCTION},
+        {"role": "user", "content": PROMPT},
+    ],
+}
+
+
+class RequestTests(unittest.TestCase):
+    def test_exact_messages_with_and_without_final_newline(self):
+        for text in [INSTRUCTION, INSTRUCTION[:-1]]:
+            self.assertEqual(request_for(text, "local-model"), REQUEST)
+        self.assertEqual(completion_options(None), {})
+
+    def test_invalid_wrapper_or_model(self):
+        for text in [
+            INSTRUCTION + "\n",
+            INSTRUCTION + "Extra guidance",
+            "Extra guidance\n" + INSTRUCTION,
+            INSTRUCTION.replace("complete response", "response"),
+            INSTRUCTION.replace(PROMPT, ""),
+            INSTRUCTION + INSTRUCTION,
+        ]:
+            with self.subTest(text=text), self.assertRaises(ConfigurationError):
+                request_for(text, "local-model")
+        for name in ["", " ", "model ", "a\nb"]:
+            with self.subTest(name=name), self.assertRaises(ConfigurationError):
+                request_for(INSTRUCTION, name)
+        with self.assertRaises(ConfigurationError):
+            completion_options("deepinfra")
+
+    def test_invalid_connection_settings(self):
+        for base in [
+            "",
+            "http://localhost",
+            "https://user:pass@host",
+            "https://host/?q=test",
+            "https://host/#fragment",
+            "https://[broken",
+            "https://bad host",
+            "https://host:65536",
+            "https://host:0",
+        ]:
+            with (
+                self.subTest(base=base),
+                patch.dict(os.environ, CMT_BASE_URL=base, CMT_API_KEY="offline"),
+                self.assertRaises(ConfigurationError),
+            ):
+                make_client()
+        with (
+            patch.dict(
+                os.environ, CMT_BASE_URL="https://other.invalid", CMT_API_KEY="offline"
+            ),
+            self.assertRaises(ConfigurationError),
+        ):
+            make_client(PARITY_PROFILE)
+
+
+@unittest.skipUnless(
+    find_spec("harbor") and find_spec("openai"), "Needs Harbor runtime"
+)
+class AgentTests(unittest.IsolatedAsyncioTestCase):
+    async def test_provider_failures_do_not_score_as_missing(self):
+        import httpx
+        import openai
+        from harbor.agents.installed.base import AgentAuthenticationError, ApiError
+        from harbor.models.agent.context import AgentContext
+        from harbor.models.trial.error_policy import policy_for
+
+        from cmt_benchmark.agent import CMTAgent
+
+        request = httpx.Request("POST", OPENROUTER_URL)
+        denied = openai.AuthenticationError(
+            "private diagnostic",
+            response=httpx.Response(401, request=request),
+            body=None,
+        )
+        for failure, expected in (
+            (openai.APITimeoutError(request=request), ApiError),
+            (denied, AgentAuthenticationError),
+        ):
+            with (
+                self.subTest(failure=type(failure).__name__),
+                TemporaryDirectory() as tmp,
+                patch(
+                    "cmt_benchmark.agent.make_client", return_value=AsyncMock()
+                ) as client,
+            ):
+                client.return_value.chat.completions.create.side_effect = failure
+                agent = CMTAgent(logs_dir=Path(tmp), model_name="local-model")
+                env = AsyncMock()
+                with self.assertRaises(expected) as raised:
+                    await agent.run(INSTRUCTION, env, AgentContext())
+                policy = policy_for(type(raised.exception).__name__)
+                self.assertFalse(policy.has_valid_reward)
+                self.assertEqual(policy.should_retry, expected is ApiError)
+                self.assertNotIn("private diagnostic", str(raised.exception))
+                env.upload_file.assert_not_awaited()
+
+    async def test_refusal_and_artifact_delivery(self):
+        from harbor.agents.computer_1.runtime import RuntimeRequestError
+        from harbor.agents.installed.base import AgentSafetyRefusalError
+        from harbor.models.agent.context import AgentContext
+        from harbor.models.trial.error_policy import policy_for
+
+        from cmt_benchmark.agent import CMTAgent
+
+        message = SimpleNamespace(content=None, refusal="I cannot answer this.")
+        choice = SimpleNamespace(message=message, finish_reason="stop")
+        with (
+            TemporaryDirectory() as tmp,
+            patch(
+                "cmt_benchmark.agent.make_client", return_value=AsyncMock()
+            ) as client,
+        ):
+            client.return_value.chat.completions.create.return_value = SimpleNamespace(
+                choices=[choice], usage=None, model="local-model"
+            )
+            agent = CMTAgent(logs_dir=Path(tmp), model_name="local-model")
+            env = AsyncMock()
+            await agent.run(INSTRUCTION, env, AgentContext())
+            answer = Path(tmp) / "answer.txt"
+            self.assertEqual(answer.read_text(), message.refusal)
+            env.upload_file.assert_awaited_once_with(
+                answer, "/logs/artifacts/answer.txt"
+            )
+
+            message.refusal = None
+            choice.finish_reason = "content_filter"
+            with self.assertRaises(AgentSafetyRefusalError) as refusal:
+                await agent.run(INSTRUCTION, env, AgentContext())
+            policy = policy_for(type(refusal.exception).__name__)
+            self.assertTrue(policy.has_valid_reward and policy.should_grade)
+            self.assertFalse(policy.should_retry)
+
+            message.content = "completed"
+            choice.finish_reason = "stop"
+            env.upload_file.side_effect = TimeoutError("upload failed")
+            with self.assertRaises(RuntimeRequestError) as transfer:
+                await agent.run(INSTRUCTION, env, AgentContext())
+            self.assertEqual(answer.read_text(), message.content)
+            policy = policy_for(type(transfer.exception).__name__)
+            self.assertFalse(policy.should_grade or policy.has_valid_reward)
+            self.assertTrue(policy.should_retry)
+
+            env.upload_file.reset_mock()
+            with (
+                patch.object(Path, "write_bytes", side_effect=OSError("disk full")),
+                self.assertRaises(RuntimeRequestError),
+            ):
+                await agent.run(INSTRUCTION, env, AgentContext())
+            env.upload_file.assert_not_awaited()
+
+    async def test_exact_request_and_artifact(self):
+        import httpx
+        from harbor.agents.factory import AgentFactory
+        from harbor.models.agent.context import AgentContext
+        from harbor.models.trial.config import AgentConfig
+
+        answer = " \n$\\boxed{ΔE}$\n"
+        routing = {
+            "max_tokens": 65536,
+            "provider": {
+                "only": ["deepinfra/fp8"],
+                "allow_fallbacks": False,
+                "require_parameters": True,
+                "max_price": {"prompt": 0.2, "completion": 0.6},
+            },
+        }
+        for profile, extra in [(None, {}), (PARITY_PROFILE, routing)]:
+            calls = []
+
+            async def respond(client, request, calls=calls, **kwargs):
+                calls.append((str(request.url), json.loads(request.content)))
+                return httpx.Response(
+                    200,
+                    request=request,
+                    json={
+                        "id": "offline",
+                        "object": "chat.completion",
+                        "created": 0,
+                        "model": "local-model",
+                        "choices": [
+                            {
+                                "index": 0,
+                                "finish_reason": "stop",
+                                "message": {"role": "assistant", "content": answer},
+                            }
+                        ],
+                        "usage": {
+                            "prompt_tokens": 31,
+                            "completion_tokens": 7,
+                            "total_tokens": 38,
+                        },
+                    },
+                )
+
+            with (
+                self.subTest(profile=profile),
+                TemporaryDirectory() as tmp,
+                patch.dict(
+                    os.environ, CMT_BASE_URL=OPENROUTER_URL, CMT_API_KEY="offline"
+                ),
+                patch.object(httpx.AsyncClient, "send", respond),
+            ):
+                config = AgentConfig(
+                    name="cmt_benchmark.agent:CMTAgent",
+                    model_name="local-model",
+                    kwargs={"profile": profile} if profile else {},
+                    skip_model_parsing=True,
+                )
+                agent = AgentFactory.create_agent_from_config(
+                    config, logs_dir=Path(tmp)
+                )
+                self.assertEqual(
+                    (agent.name(), agent.version()), ("cmt-single-turn", "0.1.0")
+                )
+                env, context = AsyncMock(), AgentContext()
+                await agent.setup(env)
+                await agent.run(INSTRUCTION, env, context)
+                self.assertEqual(
+                    calls,
+                    [(OPENROUTER_URL + "/chat/completions", {**REQUEST, **extra})],
+                )
+                path = Path(tmp) / "answer.txt"
+                env.upload_file.assert_awaited_once_with(
+                    path, "/logs/artifacts/answer.txt"
+                )
+                self.assertEqual(path.read_bytes(), answer.encode())
+                self.assertEqual(
+                    (context.n_input_tokens, context.n_output_tokens), (31, 7)
+                )
+                self.assertEqual(
+                    context.metadata["answer_sha256"],
+                    hashlib.sha256(answer.encode()).hexdigest(),
+                )
+                self.assertEqual(
+                    context.metadata["wire_sha256"], request_hash({**REQUEST, **extra})
+                )
+                self.assertEqual(
+                    context.metadata["request_sha256"], request_hash(REQUEST)
+                )
+
+    async def test_reject_before_inference(self):
+        from harbor.agents.installed.base import (
+            AgentAuthenticationError,
+            ModelNotFoundError,
+        )
+        from harbor.models.trial.error_policy import policy_for
+
+        from cmt_benchmark.agent import CMTAgent
+
+        for kwargs in [
+            {"profile": "bad"},
+            {"temperature": 0},
+            {"reasoning_effort": "medium"},
+        ]:
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                CMTAgent.preflight(kwargs)
+        for instruction, model, key, error in [
+            (INSTRUCTION, None, "offline", ModelNotFoundError),
+            (INSTRUCTION + "extra", "local", "offline", AgentAuthenticationError),
+            (INSTRUCTION, "local", "", AgentAuthenticationError),
+            (INSTRUCTION, "local", "invalid key", AgentAuthenticationError),
+        ]:
+            with (
+                self.subTest(model=model, error=error),
+                patch.dict(os.environ, CMT_API_KEY=key, CMT_BASE_URL=OPENROUTER_URL),
+                patch("openai.AsyncOpenAI") as client,
+            ):
+                agent = CMTAgent(
+                    logs_dir=Path("."), model_name=model, skip_model_parsing=True
+                )
+                with self.assertRaises(error):
+                    await agent.run(instruction, None, None)
+                client.assert_not_called()
+                policy = policy_for(error.__name__)
+                self.assertFalse(
+                    policy.should_grade
+                    or policy.should_retry
+                    or policy.has_valid_reward
+                )
