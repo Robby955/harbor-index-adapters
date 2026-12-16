@@ -6,7 +6,9 @@ This adapter converts all 116 questions from the June 2026 hard split of LiveMat
 
 ## What is LiveMathematicianBench?
 
-[He et al.](https://arxiv.org/abs/2604.01754) use recent mathematical research to build questions for evaluating mathematical reasoning. This adapter covers the multiple-choice evaluation in the [June release](https://huggingface.co/datasets/hendrydong/livemath-v7-2603-2606/tree/9484874c918ce53b23f2195a27edcd78361369f9/202606/hard).
+[He et al.](https://arxiv.org/abs/2604.01754) use recent mathematical research to build questions for evaluating mathematical reasoning. This adapter covers the multiple-choice evaluation in the [June split](https://huggingface.co/datasets/hendrydong/livemath-v7-2603-2606/tree/9484874c918ce53b23f2195a27edcd78361369f9/202606/hard).
+
+The [v7 release](https://huggingface.co/datasets/hendrydong/livemath-v7-2603-2606/blob/9484874c918ce53b23f2195a27edcd78361369f9/README.md) contains 431 hard questions. I chose June, the latest complete month in that release, to evaluate one monthly set in full. This excludes March (112), April (108) and May (95). Compare these results with the June column only. The overall leaderboard uses all four months.
 
 ## Adapter Features
 
@@ -42,6 +44,17 @@ harbor run -p datasets/livemathematicianbench-parity -a nop -n 2 --max-retries 0
 ```
 
 The [oracle job](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/b1185d153cf7700b3246970608fb26446b5e2cbd/adapters/livemathematicianbench/oracle/result.json) earned reward 1 on all 116 tasks. All eight blank controls earned 0.
+
+For a paid single-turn run, set `LMB_API_KEY` in your shell. The profile requires OpenRouter and selects DeepInfra FP8 only, with no fallback. It requires support for the requested parameters, caps the prompt and completion prices at USD 0.20 and 0.60 per million tokens respectively and allows up to 65,536 output tokens. Omitting the profile uses the endpoint defaults.
+
+```bash
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export LMB_BASE_URL=https://openrouter.ai/api/v1
+harbor run -p datasets/livemathematicianbench -a livemathematicianbench.agent:SingleTurnAgent \
+  -m deepseek/deepseek-v4.1-flash-1214 --ak profile=deepinfra-fp8 -n 4 --max-retries 0
+```
+
+Run `harbor run -c run_livemathematicianbench.yaml` for the oracle. To change agents, replace the oracle entry with a commented example in the YAML file. Keep credentials on the host. The task and verifier containers have no network access. Agents that download tools during setup need those tools in the image beforehand.
 
 ## Usage: Create Task Directories
 
@@ -91,14 +104,14 @@ done
 
 ## Notes & Caveats
 
-- The comparison ran independently before maintainer confirmation. The native runner loads seven functions from the pinned source and replaces the Azure connection setup. Both paths used OpenRouter with DeepInfra FP8, medium reasoning effort requested, a 65,536-token output limit and a 600-second HTTP timeout. The outgoing requests matched for every pair.
+- The comparison ran independently before maintainer confirmation. The native runner loads seven functions from the pinned source and replaces the Azure connection setup. Both paths used OpenRouter with DeepInfra FP8, medium reasoning effort requested, a 65,536-token output limit and a 600-second HTTP timeout. The outgoing requests matched for every pair. The upstream defaults allow eight attempts for retryable errors and 120 seconds per request. Both sides used one attempt and 600 seconds per request. Ten of the first 48 measurement calls took longer than 120 seconds.
 - Three rate-limited sanity calls returned no answers. Only those calls were repeated. All 48 measurement calls completed on the first attempt. They cost USD 0.1051 in total.
 - The upstream fallback patterns can extract an unboxed letter. The verifier preserves that behavior and rejects non-regular files, invalid UTF-8 and answers over 4 MiB.
-- Membership follows the June data file, including one ID beginning with `2607`. The shared evidence repository was over its file limit, so the parity PR links to a verified public mirror.
+- Membership follows the June data file, including `2607.00123v1::orig` and `2607.00181v1::orig`. The shared evidence repository was over its file limit, so the parity PR links to a verified public mirror.
 
 ## Installation / Prerequisites
 
-Task generation requires Python 3.11 or later and uv. Docker is required to run the tasks. The comparison used Python 3.13.13, [Harbor 0.28.0](https://github.com/harbor-framework/harbor/commit/6b3b66fc9ee9fd28523931a008284630bd07d635) and the OpenAI Python SDK 2.36.0. The evidence download uses the Hugging Face CLI. For the standalone single-turn agent, set `LMB_BASE_URL` to an HTTPS endpoint and `LMB_API_KEY` on the host. The paired runner supplies its own shared transport.
+Task generation requires Python 3.11 or later and uv. Docker is required to run the tasks. The comparison used Python 3.13.13, [Harbor `main` at `6b3b66f`](https://github.com/harbor-framework/harbor/commit/6b3b66fc9ee9fd28523931a008284630bd07d635) (reports version 0.28.0) and `openai==2.36.0`. The evidence download uses the Hugging Face CLI. For the standalone single-turn agent, set `LMB_BASE_URL` to an HTTPS endpoint and `LMB_API_KEY` on the host. The eight-question comparison used a shared transport. The `deepinfra-fp8` profile now supplies the same routing and output limit directly.
 
 ## Troubleshooting
 
