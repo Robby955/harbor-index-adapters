@@ -2,13 +2,144 @@
 
 ## Overview
 
-This work in progress converts all 50 [CMT-Benchmark v2.1.0 problems](https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark/tree/35e1697c9ae50f7eba63762113aeb6d98964f245). The [oracle and control results](https://github.com/Robby955/harbor-index-adapters/tree/98c7ad6d1fea2a5ef08a29bc6a338fd2aae2195f) cover local Docker runs. Model parity and the treatment of ungraded answers are pending.
+This adapter converts all 50 problems in [CMT-Benchmark v2.1.0](https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark/tree/35e1697c9ae50f7eba63762113aeb6d98964f245) to Harbor tasks. Run a single problem by its original zero-based index or generate the whole set. The task directory for index 16 is `cmt-016`.
 
-From this directory, with uv, Docker and Harbor 0.28.0 installed, run the following commands.
+## What is CMT-Benchmark?
 
-```sh
-uv run --frozen cmt-benchmark --output-dir datasets/cmt-benchmark
-harbor run -c run_cmt-benchmark.yaml
+[Pan, Roggeveen and colleagues](https://arxiv.org/abs/2510.05228) wrote problems about condensed matter theory. A response can be a number, a formula in the problem's variables or an expression involving a function. The authors supply both the reference expressions and a [LaTeX grader](https://github.com/JamesRoggeveen/cmt_benchmark_data/tree/c1141831af337724a4a47f66f2410c525c861b66).
+
+## Adapter Features
+
+The generator verifies the dataset and four grading modules against pinned SHA-256 hashes. Only the prompt, the original system instruction and the response path go into the task instructions. The reference expression and the parameter and function declarations stay in the separate verifier and oracle files.
+
+The host-side `cmt-single-turn@0.1.0` agent reproduces the upstream OpenAI-compatible request with one system message and one user message. It removes the file submission instruction before inference, saves the unmodified answer and uploads it to the task. The agent records the hashes of the request and answer. The API key stays on the host.
+
+## Generated Task Structure
+
+```text
+cmt-016/
+  task.toml
+  instruction.md
+  environment/Dockerfile
+  solution/solve.sh
+  tests/
+    Dockerfile
+    test.sh
+    reference.json
+    grade.py
+    worker.py
+    verifier_init.py
+    requirements.txt
+    upstream/
+      evaluate.py
+      cmtbench/
+        evaluator.py
+        parser.py
+        parser_rules.py
 ```
 
-All 50 reference answers earned 1. Five no-answer controls earned 0. The verifier records parsing failures separately from incorrect answers. The [original study](https://arxiv.org/abs/2510.05228) used human review for some parsing failures.
+## Run Evaluation / Harness
+
+Registry publication is pending. Use local paths from this adapter directory after generating the tasks.
+
+```sh
+harbor run -c run_cmt-benchmark.yaml
+harbor run -p datasets/cmt-benchmark -a nop -i cmt-001 -i cmt-004 -i cmt-009 -i cmt-016 -i cmt-037 -n 2 --max-retries 0
+```
+
+The [Harbor oracle](https://github.com/Robby955/harbor-index-adapters/blob/98c7ad6d1fea2a5ef08a29bc6a338fd2aae2195f/oracle-result.json) earned 1 on all 50 tasks with zero errors or retries. [Five no-answer controls](https://github.com/Robby955/harbor-index-adapters/blob/98c7ad6d1fea2a5ef08a29bc6a338fd2aae2195f/nop-result.json) earned 0.
+
+The oracle copies each reference answer to `/logs/artifacts/answer.txt`. The verifier reads that file in a separate container. A correct answer earns 1. For any other ordinary outcome, the verifier writes 0 and records `incorrect`, `ungraded`, `invalid` or `missing` in `grade.json`. An infrastructure failure must be investigated before computing scores.
+
+## Usage: Create Task Directories
+
+```sh
+uv sync --frozen
+uv run --frozen cmt-benchmark --output-dir datasets/cmt-benchmark
+uv run --frozen cmt-benchmark --output-dir datasets/cmt-sanity --split sanity
+uv run --frozen cmt-benchmark --output-dir datasets/cmt-selection --task-ids 16 cmt-037
+```
+
+Use `--limit` to take the first requested tasks and `--overwrite` to regenerate previously created tasks. The full and parity selections are identical. The five sanity indices are 1, 4, 9, 16 and 37. They cover the three grading routes and include corrected metadata, a long prompt and a multi-part answer.
+
+For offline generation, use `--source-dir` with the pinned `cmt_data.jsonl` saved as `cmt.jsonl`, `scripts/evaluate.py` saved as `evaluate.py`, and `evaluator.py`, `parser.py` and `parser_rules.py` under `cmtbench/`. The SHA-256 checks are identical in both modes.
+
+## Comparison with Original Benchmark (Parity)
+
+[Dataset PR #375](https://github.com/harbor-framework/harbor-datasets/pull/375) · [Parity PR #372](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/372) · [Saved results](https://huggingface.co/datasets/TrickyRex/cmt-benchmark-parity-experiments/tree/cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7/adapters/cmt-benchmark) · [Run instructions](https://huggingface.co/datasets/TrickyRex/cmt-benchmark-parity-experiments/blob/cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7/adapters/cmt-benchmark/reproduction/RUN.md)
+
+Both runners used the same 50 problems in each of three rounds. The five preliminary calls per side are separate. The table shows accuracy over all attempts and the sample standard error across rounds, in percentage points.
+
+| Agent | Model | Metric | Runs per side | Dataset size | Original (mean ± SEM) | Harbor (mean ± SEM) |
+|---|---|---|---:|---:|---|---|
+| cmt-single-turn@0.1.0 | deepseek/deepseek-v4.1-flash-1214 | Accuracy (%) | 3 | 50 (100%) | 52.0000 ± 1.1547 | 49.3333 ± 1.7638 |
+
+The original runner scored 25, 26 and 27 correct out of 50. Harbor scored 23, 25 and 26. The run ranges overlap from 50% to 52%. Each side had 12 unparsed answers. Two additional Harbor calls exhausted the output budget without a final answer. All 26 attempts scored zero. The two graders agreed on every submitted answer. The [per-task log](https://huggingface.co/datasets/TrickyRex/cmt-benchmark-parity-experiments/blob/cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7/adapters/cmt-benchmark/per-task.csv) and [recovery notes](https://huggingface.co/datasets/TrickyRex/cmt-benchmark-parity-experiments/blob/cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7/adapters/cmt-benchmark/report.md) cover the differences.
+
+To reproduce both sides, download the pinned scripts with the Hugging Face CLI. The [setup commands](https://huggingface.co/datasets/TrickyRex/cmt-benchmark-parity-experiments/blob/cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7/adapters/cmt-benchmark/reproduction/RUN.md#prepare-without-inference) install the measured Harbor revision in a separate environment and prepare the original runner. Use a clean working directory.
+
+```bash
+hf download TrickyRex/cmt-benchmark-parity-experiments --repo-type dataset --revision cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7 --include "adapters/cmt-benchmark/reproduction/*" --local-dir cmt-evaluation
+cd cmt-evaluation/adapters/cmt-benchmark/reproduction
+git init -q adapter
+git -C adapter fetch --depth=1 https://github.com/Robby955/harbor-index-adapters.git a800f61ef028bb86f5ef27a67692e22a5d137814
+git -C adapter checkout --detach FETCH_HEAD
+git init -q harbor
+git -C harbor fetch --depth=1 https://github.com/harbor-framework/harbor.git 3fec2719c2e0e4270e55d771df5898557eeba9c0
+git -C harbor checkout --detach FETCH_HEAD
+(cd harbor && uv sync --frozen --no-dev --python 3.13)
+export PATH="$PWD/harbor/.venv/bin:$PATH"
+export PYTHONPATH="$PWD/adapter/src/cmt-benchmark/src"
+export HARBOR_TELEMETRY=0 PYTHONDONTWRITEBYTECODE=1
+python prepare.py
+```
+
+For a fresh paid comparison, set `CMT_API_KEY` on the host. Each command runs the original runner and Harbor together. Inspect the sanity results before starting the full rounds. The client uses OpenRouter with DeepInfra FP8 only, no provider fallback, no tools, a 65,536-token output limit and a 600-second HTTP timeout.
+
+```bash
+bash run.sh --live sanity
+bash run.sh --live round1 round2 round3
+```
+
+The [offline audit](https://huggingface.co/datasets/TrickyRex/cmt-benchmark-parity-experiments/blob/cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7/adapters/cmt-benchmark/README.md#check-the-saved-results) reproduces the scores from the published receipts without making model calls. For the adapter tests below, return to this adapter directory.
+
+For local checks without inference, use the Python environment containing Harbor and the OpenAI client.
+
+```sh
+PYTHONPATH="$PWD/src" python -m unittest discover -s tests -v
+```
+
+## Notes & Caveats
+
+- The upstream query configuration points to an older anonymous snapshot. This adapter uses the [corrected release](https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark#version-and-changelog). The single-question option in the upstream runner reindexes the selected prompt before reading the solution. This adapter carries each original index and its grading fields together.
+- Two source prompts, indices 18 and 28, contain formatting examples that coincide with their references. Both are preserved. As in the original, format and ordering can affect parsing.
+- The paper used human grading for some answers that failed to parse. The automated reward is provisional for such responses. Preserve the raw answers and report the ungraded count separately. A score with these responses counted as misses differs from a human-adjudicated score.
+- The verifier imports the upstream grading code without its API clients. It evaluates the transformed mathematical expressions with a restricted arithmetic interpreter in an unprivileged worker. Unsupported syntax can fail to parse. The worker agreed with the upstream scorer on 900 archived responses using their original metadata and 150 controls on this release. This check measures agreement on those cases only.
+- Both task containers run offline after the images build. Agents that need to install software over the network require a prepared image. The host-side agent makes a single inference request without tools.
+
+## Installation / Prerequisites
+
+Use Python 3.11 or later, uv, Docker and an external Harbor CLI. Local checks use [Harbor 0.28.0 at 3fec271](https://github.com/harbor-framework/harbor/commit/3fec2719c2e0e4270e55d771df5898557eeba9c0). Generation uses only the Python standard library. The first image build needs network access for pinned dependencies. Standalone model runs require host environment variables `CMT_API_KEY` and `CMT_BASE_URL`. The paired scripts pin the OpenRouter endpoint and only require `CMT_API_KEY`. Oracle and no-answer controls need neither.
+
+## Troubleshooting
+
+If a digest fails, check the source revision and filenames. If there is no reward, inspect the verifier logs and confirm that the Docker build completed. A missing submission and an unparseable expression have different statuses in `verifier/grade.json`. Keep the original spelling of the LaTeX box command.
+
+## Citation
+
+```bibtex
+@misc{https://doi.org/10.48550/arxiv.2510.05228,
+  doi = {10.48550/ARXIV.2510.05228},
+  url = {https://arxiv.org/abs/2510.05228},
+  author = {Pan,  Haining and Roggeveen,  James V. and Berg,  Erez and Carrasquilla,  Juan and Chowdhury,  Debanjan and Ganguli,  Surya and Ghimenti,  Federico and Hasik,  Juraj and Hunt,  Henry and Jiang,  Hong-Chen and Kamb,  Mason and Kao,  Ying-Jer and Khatami,  Ehsan and Lawler,  Michael J. and Luo,  Di and Neupert,  Titus and Qi,  Xiaoliang and Brenner,  Michael P. and Kim,  Eun-Ah},
+  keywords = {Machine Learning (cs.LG),  Artificial Intelligence (cs.AI),  FOS: Computer and information sciences,  FOS: Computer and information sciences},
+  title = {CMT-Benchmark: A Benchmark for Condensed Matter Theory Built by Expert Researchers},
+  publisher = {arXiv},
+  year = {2025},
+  copyright = {Creative Commons Zero v1.0 Universal}
+}
+```
+
+## Authors & Contributions
+
+Haining Pan, James V. Roggeveen and coauthors developed CMT-Benchmark and its grading software. Rob Sneiderman implemented the Harbor adapter.

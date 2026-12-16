@@ -1,13 +1,17 @@
 [
   {
     "adapter_name": "cmt-benchmark",
-    "adapter_builders": ["Rob Sneiderman (48200016+Robby955@users.noreply.github.com)"],
+    "adapter_builders": [
+      "Rob Sneiderman (48200016+Robby955@users.noreply.github.com)"
+    ],
     "original_benchmark": [
       {
         "split": "full",
         "size": 50,
         "harness": "llm",
-        "supported_agents": ["None"],
+        "supported_agents": [
+          "None"
+        ],
         "adaptable": true,
         "notes": "All 50 indexed rows in CMT-Benchmark v2.1.0. The paper used human review for some unparseable predictions."
       }
@@ -16,14 +20,20 @@
       {
         "split": "full",
         "adapted_benchmark_size": 50,
-        "parity_benchmark_size": 0,
-        "parity_sampling_rate": 0.0,
-        "registry_benchmark_size": 0,
-        "added_agents": ["cmt-single-turn@0.1.0"],
-        "parity_matching_agents": ["None"],
-        "parity_unmatching_agents": ["None"],
-        "parity_costs": "$0.00",
-        "notes": "Local tasks only. No provider runs or registry publication yet. Proposed parity covers all 50 tasks. Estimated API cost for both sides including five sanity tasks per side is $0.78 to $3.02 at 8k to 32k output tokens per response and the December 15 DeepInfra FP8 discount."
+        "parity_benchmark_size": 50,
+        "parity_sampling_rate": 1.0,
+        "registry_benchmark_size": 50,
+        "added_agents": [
+          "cmt-single-turn@0.1.0"
+        ],
+        "parity_matching_agents": [
+          "cmt-single-turn@0.1.0+deepseek/deepseek-v4.1-flash-1214"
+        ],
+        "parity_unmatching_agents": [
+          "None"
+        ],
+        "parity_costs": "$1.39",
+        "notes": "The dataset PR submits all 50 tasks for registration. Registry publication is pending. The 310 verified charges total USD 1.388471 including 10 sanity calls. The 300 measured calls cost USD 1.346744. Allow up to USD 0.097212 of additional, unattributed usage for a conservative estimate of USD 1.49. Automated grading counts unparsed and missing answers as misses. The human fallback used in the paper was not applied."
       }
     ]
   }

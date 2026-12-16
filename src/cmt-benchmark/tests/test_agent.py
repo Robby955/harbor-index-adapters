@@ -87,9 +87,12 @@ class RequestTests(unittest.TestCase):
             make_client(PARITY_PROFILE)
 
 
-@unittest.skipUnless(
-    find_spec("harbor") and find_spec("openai"), "Needs Harbor runtime"
-)
+HAS_RUNTIME = find_spec("harbor") is not None and find_spec("openai") is not None
+if HAS_RUNTIME:
+    from cmt_benchmark.agent import CMTAgent
+
+
+@unittest.skipUnless(HAS_RUNTIME, "Needs Harbor runtime")
 class AgentTests(unittest.IsolatedAsyncioTestCase):
     async def test_provider_failures_do_not_score_as_missing(self):
         import httpx
@@ -97,8 +100,6 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         from harbor.agents.installed.base import AgentAuthenticationError, ApiError
         from harbor.models.agent.context import AgentContext
         from harbor.models.trial.error_policy import policy_for
-
-        from cmt_benchmark.agent import CMTAgent
 
         request = httpx.Request("POST", OPENROUTER_URL)
         denied = openai.AuthenticationError(
@@ -133,8 +134,6 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         from harbor.agents.installed.base import AgentSafetyRefusalError
         from harbor.models.agent.context import AgentContext
         from harbor.models.trial.error_policy import policy_for
-
-        from cmt_benchmark.agent import CMTAgent
 
         message = SimpleNamespace(content=None, refusal="I cannot answer this.")
         choice = SimpleNamespace(message=message, finish_reason="stop")
@@ -278,8 +277,6 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
             ModelNotFoundError,
         )
         from harbor.models.trial.error_policy import policy_for
-
-        from cmt_benchmark.agent import CMTAgent
 
         for kwargs in [
             {"profile": "bad"},
