@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from livemathematicianbench import adapter
 from livemathematicianbench.main import main
-from livemathematicianbench.single_turn import SYSTEM, request_for
+from livemathematicianbench.single_turn import SYSTEM, ConfigurationError, request_for
 
 GRADE = runpy.run_path(str(adapter.TEMPLATE / "tests/grade.py"))
 UID = "2606.27329v2::alt1"
@@ -62,7 +62,7 @@ class Tests(unittest.TestCase):
             self.assertNotIn(text, prompt)
         self.assertIn("\\boxed{B}", (self.dest / "solution/solve.sh").read_text())
         self.assertIn("answer.txt B >", (self.dest / "tests/test.sh").read_text())
-        with self.assertRaises(ValueError):
+        with self.assertRaises(ConfigurationError):
             request_for(instruction + "unexpected", "pinned-model")
 
     def test_separate_verifier(self):
@@ -101,9 +101,11 @@ class Tests(unittest.TestCase):
             for opts in ({"limit": 0}, {"task_ids": ["missing"]}):
                 with self.assertRaises(ValueError):
                     adapter.LiveMathematicianBenchAdapter(self.out, **opts).run()
-        with patch.object(adapter, "load_june", return_value=[record(), record()]):
-            with self.assertRaisesRegex(ValueError, "Duplicate"):
-                adapter.questions("202606", None)
+        with (
+            patch.object(adapter, "load_june", return_value=[record(), record()]),
+            self.assertRaisesRegex(ValueError, "Duplicate"),
+        ):
+            adapter.questions("202606", None)
         self.assertFalse(self.out.exists())
 
     def test_overwrite_and_link_protection(self):

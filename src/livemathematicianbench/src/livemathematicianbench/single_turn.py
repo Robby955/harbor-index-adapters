@@ -37,8 +37,13 @@ def completion_options(profile: str | None) -> dict:
 
 def request_for(instruction: str, model_id: str) -> dict:
     text = instruction.removesuffix("\n")
-    if not text.endswith(SUFFIX) or not model_id:
-        raise ValueError("Expected a generated instruction and an explicit model ID")
+    if not model_id or not model_id.strip():
+        raise ConfigurationError("Specify an explicit model ID")
+    if not text.endswith(SUFFIX):
+        raise ConfigurationError(
+            "SingleTurnAgent needs the generated instruction ending in the answer "
+            "file directive. Remove extra_instructions and extra_instruction_paths."
+        )
     return {
         "model": model_id,
         "messages": [

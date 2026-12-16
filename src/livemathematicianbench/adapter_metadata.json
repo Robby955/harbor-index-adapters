@@ -52,7 +52,7 @@
         "adapted_benchmark_size": 116,
         "parity_benchmark_size": 116,
         "parity_sampling_rate": 1.0,
-        "registry_benchmark_size": 0,
+        "registry_benchmark_size": 116,
         "added_agents": [
           "lmb-single-turn@0.2.0"
         ],
@@ -61,7 +61,7 @@
         ],
         "parity_unmatching_agents": [],
         "parity_costs": "$1.724116",
-        "notes": "Full June comparison, three rounds per side. Cost covers 696 fresh model responses. The earlier eight-question pilot, sanity checks and standard-agent tests are separate. Registry publication pending."
+        "notes": "Full June comparison, three rounds per side. Cost covers 696 fresh model responses. The registry count is the 116 unique tasks submitted in dataset PR #371, pending publication. The eight-question pilot is a subset. Sanity checks and standard-agent tests are separate."
       }
     ]
   }

@@ -23,6 +23,7 @@ agents:
   #     working_dir: /workspace
 # For dspy-rlm, set n_concurrent_trials above to 1, use the sanity path
 # datasets/livemathematicianbench-sanity below and uncomment this top-level key.
+# It applies to every agent in the job. Remove it before using SingleTurnAgent.
 # extra_instructions:
 #   - Use the provided write_file tool to save /logs/artifacts/answer.txt in the task container before SUBMIT. Python open() writes to a different filesystem.
 datasets:

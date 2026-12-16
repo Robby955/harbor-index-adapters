@@ -1,18 +1,18 @@
 """Check configuration offline, including Harbor's treatment of invalid trials."""
 
 import asyncio
-from importlib.util import find_spec
 import json
 import os
-from pathlib import Path
 import unittest
+from importlib.util import find_spec
+from pathlib import Path
 from unittest.mock import patch
 
 from livemathematicianbench.single_turn import (
-    ConfigurationError,
     OPENROUTER_URL,
     PARITY_PROFILE,
     SUFFIX,
+    ConfigurationError,
     completion_options,
     make_client,
     request_for,
@@ -21,6 +21,14 @@ from livemathematicianbench.single_turn import (
 
 
 class RequestSettings(unittest.TestCase):
+    def test_single_turn_requires_the_original_instruction(self):
+        for instruction in ("Question", "Question" + SUFFIX + "\n\nExtra guidance"):
+            with (
+                self.subTest(instruction=instruction),
+                self.assertRaises(ConfigurationError),
+            ):
+                request_for(instruction, "model")
+
     def test_profile_is_explicit(self):
         self.assertEqual(completion_options(None), {})
         with self.assertRaises(ConfigurationError):
@@ -57,12 +65,32 @@ class RequestSettings(unittest.TestCase):
     find_spec("harbor") and find_spec("openai"), "Needs the Harbor evaluation runtime"
 )
 class AgentTests(unittest.TestCase):
-    def test_invalid_configuration_is_never_graded(self):
+    def test_extra_instructions_stop_before_inference_and_grading(self):
+        from harbor.agents.installed.base import AgentAuthenticationError
         from harbor.models.trial.error_policy import policy_for
+
+        from livemathematicianbench.agent import SingleTurnAgent
+
+        agent = SingleTurnAgent(logs_dir=Path("."), model_name="model")
+        instruction = "Question" + SUFFIX + "\n\nUse the write_file tool."
+        with patch.object(agent, "complete") as complete:
+            with self.assertRaisesRegex(
+                AgentAuthenticationError, "extra_instructions"
+            ) as caught:
+                asyncio.run(agent.run(instruction, None, None))
+            complete.assert_not_called()
+        self.assertIsInstance(caught.exception.__cause__, ConfigurationError)
+        policy = policy_for(type(caught.exception).__name__)
+        self.assertFalse(policy.should_retry)
+        self.assertFalse(policy.should_grade)
+        self.assertFalse(policy.has_valid_reward)
+
+    def test_invalid_configuration_is_never_graded(self):
         from harbor.agents.installed.base import (
             AgentAuthenticationError,
             ModelNotFoundError,
         )
+        from harbor.models.trial.error_policy import policy_for
 
         from livemathematicianbench.agent import SingleTurnAgent
 
@@ -102,7 +130,7 @@ class AgentTests(unittest.TestCase):
         }
         for profile, extra in [(None, {}), (PARITY_PROFILE, routing)]:
 
-            def respond(client, req, **kwargs):
+            def respond(client, req, extra=extra, **kwargs):
                 self.assertEqual(str(req.url), OPENROUTER_URL + "/chat/completions")
                 self.assertEqual(json.loads(req.content), {**request, **extra})
                 return httpx.Response(

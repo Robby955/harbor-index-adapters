@@ -34,11 +34,8 @@ class SingleTurnAgent(BaseAgent):
         pass
 
     def complete(self, request: dict) -> tuple[str, dict]:
-        try:
-            options = completion_options(self.profile)
-            client = make_client(self.profile) if self.profile else make_client()
-        except ConfigurationError as exc:
-            raise AgentAuthenticationError(str(exc)) from exc
+        options = completion_options(self.profile)
+        client = make_client(self.profile) if self.profile else make_client()
         with client:
             response = client.chat.completions.create(**request, **options)
         choice = response.choices[0]
@@ -60,8 +57,12 @@ class SingleTurnAgent(BaseAgent):
     ) -> None:
         if not self.model_name or not self.model_name.strip():
             raise ModelNotFoundError("Specify the model with -m")
-        request = request_for(instruction, self.model_name)
-        answer, metadata = await asyncio.to_thread(self.complete, request)
+        try:
+            request = request_for(instruction, self.model_name)
+            answer, metadata = await asyncio.to_thread(self.complete, request)
+        except ConfigurationError as exc:
+            # Harbor excludes this pre-inference failure from grading and metrics.
+            raise AgentAuthenticationError(str(exc)) from exc
         context.n_input_tokens = metadata.get("input_tokens")
         context.n_output_tokens = metadata.get("output_tokens")
         context.metadata = {

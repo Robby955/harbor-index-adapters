@@ -14,7 +14,7 @@ The [bench-pool entry](https://harbor-index.github.io/bench-pool/#/b/bp-000402) 
 
 The converter reads the [pinned data file](https://huggingface.co/datasets/hendrydong/livemath-v7-2603-2606/blob/9484874c918ce53b23f2195a27edcd78361369f9/202606/hard/qaEval_202606_ge5_hard.json) and verifies its SHA-256 digest. The [original evaluator](https://github.com/LinyangHe/LiveMathematicianBench/blob/524d8fdc5a987c9d43948ccdbd7d76ba03fbd970/pipeline/scripts/test_qa_accuracy.py) shuffles the choices using seed `20260227`, the source ID and `ge5_hard`. The adapter repeats that shuffle and records the answer letter after shuffling.
 
-The Harbor instruction tells a CLI agent where to save its answer. For the one-turn comparison, `livemathematicianbench.agent:SingleTurnAgent` removes that extra line before sending the original system and user messages. It writes the final response to `/logs/artifacts/answer.txt`. A separate Docker verifier reads the file without network access. It follows the upstream extraction order, beginning with the first boxed letter. The correct letter earns 1. A missing or incorrect answer earns 0.
+The last line of each Harbor instruction gives the answer path. For the one-turn comparison, `livemathematicianbench.agent:SingleTurnAgent` removes that line before sending the original system and user messages. It writes the final response to `/logs/artifacts/answer.txt`. A separate Docker verifier reads the file without network access. It follows the upstream extraction order, beginning with the first boxed letter. The correct letter earns 1. A missing or incorrect answer earns 0.
 
 ## Generated Task Structure
 
@@ -54,7 +54,9 @@ harbor run -p datasets/livemathematicianbench -a livemathematicianbench.agent:Si
   -m deepseek/deepseek-v4.1-flash-1214 --ak profile=deepinfra-fp8 -n 4 --max-retries 0
 ```
 
-Run `harbor run -c run_livemathematicianbench.yaml` for the oracle. To change agents, replace the oracle entry with a commented example in the YAML file. Keep credentials on the host. The task and verifier containers have no network access. Agents that download tools during setup need those tools in the image beforehand.
+Run `harbor run -c run_livemathematicianbench.yaml` for the oracle. To change agents, replace the oracle entry with a commented example in the YAML file. Keep credentials on the host. The YAML key `extra_instructions` applies to every agent in a job. Use it only for the DSPy example. Remove it before switching back to `SingleTurnAgent` so the prompt matches the original.
+
+The task and verifier run offline because the answer key is public. The oracle, `SingleTurnAgent` and `dspy-rlm` work with the supplied image. In `harbor run --install-only` checks on `lmb-2606-27329v2-alt1`, both `codex` and `claude-code` failed to download dependencies, and `terminus-2` could not start `tmux`. To try these agents offline, build a separate image with their tools installed in advance. Changing the Dockerfile changes the task digest.
 
 For a [five-task check with Harbor's built-in DSPy agent](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/648953f7eb022e1c9233881da23e02031e1a564d/adapters/livemathematicianbench/standard-agent/README.md), install Harbor with the `dspy` extra and Deno on the host. Set `OPENROUTER_API_KEY` there. The agent's Python interpreter and the container have different filesystems. Use the file tool to submit the answer.
 
@@ -122,6 +124,7 @@ Task generation requires Python 3.11 or later and uv. Docker is required to run 
 
 ## Troubleshooting
 
+- If `SingleTurnAgent` reports an instruction error, remove `--extra-instruction`, `--extra-instruction-path` and their YAML equivalents. Harbor reports this setup error as `AgentAuthenticationError`, skips grading and excludes the trial from the score.
 - A digest mismatch means the input bytes differ from the pinned release. Download that exact revision and check the local filename.
 - If a destination contains another split, choose a fresh output directory. Regenerate an existing matching split with `--overwrite` only when those files can be replaced.
 - An absent API key or invalid host setting stops the agent before grading. The [missing-key control](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/648953f7eb022e1c9233881da23e02031e1a564d/adapters/livemathematicianbench/missing-key/result.json) has no verifier result.
