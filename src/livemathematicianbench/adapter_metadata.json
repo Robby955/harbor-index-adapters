@@ -50,18 +50,18 @@
       {
         "split": "202606",
         "adapted_benchmark_size": 116,
-        "parity_benchmark_size": 8,
-        "parity_sampling_rate": 0.06896551724137931,
+        "parity_benchmark_size": 116,
+        "parity_sampling_rate": 1.0,
         "registry_benchmark_size": 0,
         "added_agents": [
-          "lmb-single-turn@0.1.0"
+          "lmb-single-turn@0.2.0"
         ],
         "parity_matching_agents": [
-          "lmb-single-turn@0.1.0+deepseek/deepseek-v4.1-flash-1214"
+          "lmb-single-turn@0.2.0+deepseek/deepseek-v4.1-flash-1214"
         ],
         "parity_unmatching_agents": [],
-        "parity_costs": "$0.136288",
-        "notes": "Independent run before plan confirmation. Two questions per prompt-length quartile. USD 0.105090 for 48 measurement calls plus USD 0.031198 for the separate five-question sanity check on both paths. Registry publication pending."
+        "parity_costs": "$1.724116",
+        "notes": "Full June comparison, three rounds per side. Cost covers 696 fresh model responses. The earlier eight-question pilot, sanity checks and standard-agent tests are separate. Registry publication pending."
       }
     ]
   }

@@ -79,50 +79,46 @@ The default split is `202606`. To work offline, save the pinned input as `lm/har
 
 ## Comparison with Original Benchmark (Parity)
 
-[Original benchmark](https://github.com/LinyangHe/LiveMathematicianBench) · [Native evaluation code in the adapter fork](https://github.com/Robby955/harbor-index-adapters/blob/21b71edf77598e867baee043af0b312987690da2/evidence/livemathematicianbench/proof/native.py) · [Adapter PR](https://github.com/harbor-index/adapters/pull/101) · [Dataset PR](https://github.com/harbor-framework/harbor-datasets/pull/371) · [Parity PR](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/368) · [Experiment files](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/tree/b1185d153cf7700b3246970608fb26446b5e2cbd/adapters/livemathematicianbench)
+[Original benchmark](https://github.com/LinyangHe/LiveMathematicianBench) · [Native evaluation code in the adapter fork](https://github.com/Robby955/harbor-index-adapters/blob/21b71edf77598e867baee043af0b312987690da2/evidence/livemathematicianbench/proof/native.py) · [Adapter PR](https://github.com/harbor-index/adapters/pull/101) · [Dataset PR](https://github.com/harbor-framework/harbor-datasets/pull/371) · [Parity PR](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/368) · [Experiment files](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/tree/1c8b1006b89c322985e32c028e4bc26e3172f926/adapters/livemathematicianbench/june-116)
 
-The [selection](https://github.com/Robby955/harbor-index-adapters/blob/21b71edf77598e867baee043af0b312987690da2/evidence/livemathematicianbench/selection.json) was fixed before any model calls. The converter sorts by prompt length, breaks ties by source ID, then splits the questions into four groups of 29. Within each group it ranks the IDs by the SHA-256 hash of `lmb-v7:` followed by the ID. The first two questions per group form the comparison set. Five different questions were used for [preliminary checks](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/648953f7eb022e1c9233881da23e02031e1a564d/adapters/livemathematicianbench/sanity/README.md).
+Three paired runs used all 116 June questions. The [earlier eight-question pilot](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/b1185d153cf7700b3246970608fb26446b5e2cbd/adapters/livemathematicianbench/README.md) used two questions per prompt-length quartile. The `--split parity` option reproduces that pilot selection. Use the default split for the full comparison. All 696 answers came from new calls.
 
 | Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| lmb-single-turn@0.1.0 | deepseek/deepseek-v4.1-flash-1214 | Accuracy (%) | 3 | 8/116 (6.90%) | 33.3333 ± 4.1667 | 41.6667 ± 4.1667 |
+| lmb-single-turn@0.2.0 | deepseek/deepseek-v4.1-flash-1214 | Accuracy (%) | 3 | 116/116 (100%) | 44.8276 ± 1.3168 | 43.3908 ± 1.0361 |
 
-Native scores were 3/8, 2/8 and 3/8. Harbor scores were 3/8, 4/8 and 3/8. The ranges meet at 37.5%. The two disagreements came from different letters in round two. Both graders agreed on all 48 saved responses. The sample SEM uses the three round accuracies on each side. It describes variation on the same eight questions.
+Native scores were 54/116, 49/116, 53/116. Harbor scores were 48/116, 52/116, 51/116. The run ranges overlap. The sample SEM uses three round accuracies per side on the same 116 questions. The paired mean squared difference in round accuracies was 0.00121383 on a 0 to 1 scale.
 
-To verify the published records without making model calls, run the following commands in a fresh directory.
+All 348 pairs had identical outgoing request hashes. Correctness differed on 67 pairs of independently generated answers. When given the same answer, [both graders](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/1c8b1006b89c322985e32c028e4bc26e3172f926/adapters/livemathematicianbench/june-116/crossgrade.json) agreed on all 696 scores. The [measurement calls](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/1c8b1006b89c322985e32c028e4bc26e3172f926/adapters/livemathematicianbench/june-116/measurements.csv) cost USD 1.724116.
+
+To verify the published records without making model calls, run these commands in a fresh directory.
 
 ```bash
 hf download TrickyRex/livemathematicianbench-parity-experiments \
-  --repo-type dataset --revision b1185d153cf7700b3246970608fb26446b5e2cbd \
-  --include 'adapters/livemathematicianbench/*' --local-dir evidence
-cd evidence/adapters/livemathematicianbench
-python3 check_results.py
+  --repo-type dataset --revision 1c8b1006b89c322985e32c028e4bc26e3172f926 \
+  --include 'adapters/livemathematicianbench/june-116/*' --local-dir evidence
+cd evidence/adapters/livemathematicianbench/june-116
+python3 check_full.py
 ```
 
-To reproduce both sides, continue from the directory above. The [paired runner](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/b1185d153cf7700b3246970608fb26446b5e2cbd/adapters/livemathematicianbench/README.md) reads a private OpenRouter key from `~/.config/openrouter/api-key`. The loop makes paid calls. Review each phase before continuing.
+To reproduce both sides from the same directory, set `LMB_API_KEY` on the host. The preparation step downloads the pinned inputs and checks the generated tasks. The last command makes paid calls.
 
 ```bash
-cd reproduction
-bash prepare.sh
-export PYTHONPATH="$PWD/adapters/src/livemathematicianbench/src:$PWD/proof:$PWD/independent/current"
-export HARBOR_TELEMETRY=0 PYTHONDONTWRITEBYTECODE=1
-set -e
-for phase in sanity round1 round2 round3; do
-  bash independent/current/pair.sh "$phase"
-  independent/harbor-main/.venv/bin/python independent/current/wait_pair.py "$phase"
-done
+(cd reproduction && bash prepare.sh)
+bash reproduce.sh
 ```
 
 ## Notes & Caveats
 
-- The comparison ran independently before maintainer confirmation. The native runner loads seven functions from the pinned source and replaces the Azure connection setup. Both paths used OpenRouter with DeepInfra FP8, medium reasoning effort requested, a 65,536-token output limit and a 600-second HTTP timeout. The outgoing requests matched for every pair. The upstream defaults allow eight attempts for retryable errors and 120 seconds per request. Both sides used one attempt and 600 seconds per request. Ten of the first 48 measurement calls took longer than 120 seconds.
-- Three rate-limited sanity calls returned no answers. Only those calls were repeated. All 48 measurement calls completed on the first attempt. They cost USD 0.1051 in total.
+- The comparison is independent. Confirmation of the June scope and agent settings is pending. The native runner loads seven functions from the pinned source and replaces the Azure setup. Both paths use OpenRouter with DeepInfra FP8 only, medium reasoning requested and a 65,536-token output limit. Upstream allows up to eight attempts on retryable errors with a 120-second timeout. Both paths used one attempt and a 600-second HTTP timeout.
+- Docker ran out of networks when two Harbor batches overlapped. In round two, ten tasks needed a new container before inference and four needed verification of a saved answer. [Harbor regraded all 116 saved answers](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/1c8b1006b89c322985e32c028e4bc26e3172f926/adapters/livemathematicianbench/june-116/harbor_parity/round2/provenance.json) and reproduced every existing score. Round three restarted before sending a Harbor request. No model response was resampled. Run the Harbor jobs sequentially.
+- Three rate-limited calls during the [original sanity check](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/1c8b1006b89c322985e32c028e4bc26e3172f926/adapters/livemathematicianbench/sanity/README.md) returned no answers. Only those requests were repeated.
 - The upstream fallback patterns can extract an unboxed letter. The verifier preserves that behavior and rejects non-regular files, invalid UTF-8 and answers over 4 MiB.
 - Membership follows the June data file, including `2607.00123v1::orig` and `2607.00181v1::orig`. The shared evidence repository was over its file limit, so the parity PR links to a verified public mirror.
 
 ## Installation / Prerequisites
 
-Task generation requires Python 3.11 or later and uv. Docker is required to run the tasks. The comparison used Python 3.13.13, [Harbor `main` at `6b3b66f`](https://github.com/harbor-framework/harbor/commit/6b3b66fc9ee9fd28523931a008284630bd07d635) (reports version 0.28.0) and `openai==2.36.0`. The evidence download uses the Hugging Face CLI. For the standalone single-turn agent, set `LMB_BASE_URL` to an HTTPS endpoint and `LMB_API_KEY` on the host. The eight-question comparison used a shared transport. The `deepinfra-fp8` profile now supplies the same routing and output limit directly.
+Task generation requires Python 3.11 or later and uv. Docker is required to run the tasks. The comparison used Python 3.13.13, [Harbor `main` at `6b3b66f`](https://github.com/harbor-framework/harbor/commit/6b3b66fc9ee9fd28523931a008284630bd07d635) (reports version 0.28.0) and `openai==2.36.0`. The evidence download uses the Hugging Face CLI. For the standalone single-turn agent, set `LMB_BASE_URL` to an HTTPS endpoint and `LMB_API_KEY` on the host. The `deepinfra-fp8` profile supplies the routing and output limit for the full comparison.
 
 ## Troubleshooting
 

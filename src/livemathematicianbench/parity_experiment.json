@@ -1,13 +1,13 @@
 [
   {
     "adapter_name": "livemathematicianbench",
-    "agent": "lmb-single-turn@0.1.0",
+    "agent": "lmb-single-turn@0.2.0",
     "model": "deepseek/deepseek-v4.1-flash-1214",
     "date": "2026-12-15",
     "adapted_benchmark_size": 116,
-    "parity_benchmark_size": 8,
+    "parity_benchmark_size": 116,
     "number_of_runs": 3,
-    "notes": "Independent comparison prior to maintainer confirmation. Accuracy in percent over three paired rounds on eight June 2026 v7 hard questions, two per prompt-length quartile. Five disjoint sanity questions excluded. Both paths used OpenRouter, DeepInfra FP8 only, medium reasoning effort requested and max_tokens 65536. Harbor 0.28.0 at 6b3b66fc9ee9fd28523931a008284630bd07d635. Paired round MSE 0.02083333 on [0,1]. No measurement errors or retries. The original runner uses the pinned upstream functions without Azure setup. The shared Hugging Face repository was over its file limit. PR 368 links to the verified records and reproduction scripts at https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/tree/b1185d153cf7700b3246970608fb26446b5e2cbd/adapters/livemathematicianbench",
+    "notes": "Three independent rounds per side on all 116 June v7 hard questions. OpenRouter, DeepInfra FP8 only, medium reasoning requested, max_tokens 65536, one attempt, timeout 600 s. Harbor main 6b3b66fc9ee9fd28523931a008284630bd07d635. Paired round MSE 0.00121383 on [0,1]. Request hashes match for 348 pairs. Both graders agree on all 696 answers. Docker network allocation failures were recovered without repeating inference. Round two uses Harbor regrade on the 116 saved answers. The shared collection was over its file limit. Full records and source trials at https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/tree/1c8b1006b89c322985e32c028e4bc26e3172f926/adapters/livemathematicianbench/june-116",
     "original_parity_repo": "https://github.com/Robby955/harbor-index-adapters/blob/21b71edf77598e867baee043af0b312987690da2/evidence/livemathematicianbench/proof/native.py",
     "adapter_pr": [
       "https://github.com/harbor-index/adapters/pull/101"
@@ -22,17 +22,17 @@
       {
         "benchmark_name": "LiveMathematicianBench v7 June 2026 hard",
         "metric": "accuracy (%)",
-        "original": "33.3333 ± 4.1667",
-        "harbor": "41.6667 ± 4.1667",
+        "original": "44.8276 \u00b1 1.3168",
+        "harbor": "43.3908 \u00b1 1.0361",
         "original_runs": [
-          37.5,
-          25.0,
-          37.5
+          46.55172414,
+          42.24137931,
+          45.68965517
         ],
         "harbor_runs": [
-          37.5,
-          50.0,
-          37.5
+          41.37931034,
+          44.82758621,
+          43.96551724
         ]
       }
     ]
