@@ -33,7 +33,7 @@
           "None"
         ],
         "parity_costs": "$1.39",
-        "notes": "The dataset PR submits all 50 tasks for registration. Registry publication is pending. The 310 verified charges total USD 1.388471 including 10 sanity calls. The 300 measured calls cost USD 1.346744. Allow up to USD 0.097212 of additional, unattributed usage for a conservative estimate of USD 1.49. Automated grading counts unparsed and missing answers as misses. The human fallback used in the paper was not applied."
+        "notes": "The dataset PR submits all 50 tasks for registration. Registry publication is pending. The 310 verified charges total USD 1.388471 including 10 sanity calls. The 300 measured calls cost USD 1.346744. Allow up to USD 0.097212 of additional, unattributed usage for a conservative estimate of USD 1.49. Automated grading counts unparsed and missing answers as misses. The human fallback used in the paper was not applied. Separate standard-agent check with codex@0.171.0 and openrouter/openai/gpt-5.4-mini on the five sanity tasks. Five valid rewards, one correct, no retries or errors. Harbor estimated USD 0.064 outside the paired comparison. See https://github.com/Robby955/harbor-index-adapters/blob/9c66fc4a584b1d1270773e8ba1742d7a7900d920/revision/codex/README.md"
       }
     ]
   }

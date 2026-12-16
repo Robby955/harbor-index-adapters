@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import unittest
+from functools import partial
 from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -89,7 +90,9 @@ class RequestTests(unittest.TestCase):
 
 HAS_RUNTIME = find_spec("harbor") is not None and find_spec("openai") is not None
 if HAS_RUNTIME:
-    from cmt_benchmark.agent import CMTAgent
+    # Harbor imports LiteLLM, which otherwise downloads prices at import time.
+    with patch.dict(os.environ, LITELLM_LOCAL_MODEL_COST_MAP="True"):
+        from cmt_benchmark.agent import CMTAgent
 
 
 @unittest.skipUnless(HAS_RUNTIME, "Needs Harbor runtime")
@@ -186,6 +189,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         from harbor.agents.factory import AgentFactory
         from harbor.models.agent.context import AgentContext
         from harbor.models.trial.config import AgentConfig
+        from openai import AsyncOpenAI
 
         answer = " \n$\\boxed{ΔE}$\n"
         routing = {
@@ -200,7 +204,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         for profile, extra in [(None, {}), (PARITY_PROFILE, routing)]:
             calls = []
 
-            async def respond(client, request, calls=calls, **kwargs):
+            async def respond(request, calls=calls):
                 calls.append((str(request.url), json.loads(request.content)))
                 return httpx.Response(
                     200,
@@ -225,13 +229,27 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                     },
                 )
 
+            # Inject the transport at the SDK boundary, even if its default
+            # client uses a different HTTP implementation.
+            http_client = httpx.AsyncClient(
+                transport=httpx.MockTransport(respond), trust_env=False
+            )
             with (
                 self.subTest(profile=profile),
                 TemporaryDirectory() as tmp,
                 patch.dict(
                     os.environ, CMT_BASE_URL=OPENROUTER_URL, CMT_API_KEY="offline"
                 ),
-                patch.object(httpx.AsyncClient, "send", respond),
+                patch(
+                    "openai.AsyncOpenAI", partial(AsyncOpenAI, http_client=http_client)
+                ),
+                patch(
+                    "socket.getaddrinfo", side_effect=AssertionError("Unexpected DNS")
+                ),
+                patch(
+                    "socket.socket.connect",
+                    side_effect=AssertionError("Unexpected network"),
+                ),
             ):
                 config = AgentConfig(
                     name="cmt_benchmark.agent:CMTAgent",

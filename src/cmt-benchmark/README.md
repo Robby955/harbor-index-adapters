@@ -47,7 +47,7 @@ harbor run -c run_cmt-benchmark.yaml
 harbor run -p datasets/cmt-benchmark -a nop -i cmt-001 -i cmt-004 -i cmt-009 -i cmt-016 -i cmt-037 -n 2 --max-retries 0
 ```
 
-The [Harbor oracle](https://github.com/Robby955/harbor-index-adapters/blob/98c7ad6d1fea2a5ef08a29bc6a338fd2aae2195f/oracle-result.json) earned 1 on all 50 tasks with zero errors or retries. [Five no-answer controls](https://github.com/Robby955/harbor-index-adapters/blob/98c7ad6d1fea2a5ef08a29bc6a338fd2aae2195f/nop-result.json) earned 0.
+The [Harbor oracle](https://github.com/Robby955/harbor-index-adapters/blob/9c66fc4a584b1d1270773e8ba1742d7a7900d920/revision/oracle-result.json) earned 1 on all 50 tasks with zero errors or retries. [Five no-answer controls](https://github.com/Robby955/harbor-index-adapters/blob/9c66fc4a584b1d1270773e8ba1742d7a7900d920/revision/nop-result.json) earned 0.
 
 The oracle copies each reference answer to `/logs/artifacts/answer.txt`. The verifier reads that file in a separate container. A correct answer earns 1. For any other ordinary outcome, the verifier writes 0 and records `incorrect`, `ungraded`, `invalid` or `missing` in `grade.json`. An infrastructure failure must be investigated before computing scores.
 
@@ -76,7 +76,7 @@ Both runners used the same 50 problems in each of three rounds. The five prelimi
 
 The original runner scored 25, 26 and 27 correct out of 50. Harbor scored 23, 25 and 26. The run ranges overlap from 50% to 52%. Each side had 12 unparsed answers. Two additional Harbor calls exhausted the output budget without a final answer. All 26 attempts scored zero. The two graders agreed on every submitted answer. The [per-task log](https://huggingface.co/datasets/TrickyRex/cmt-benchmark-parity-experiments/blob/cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7/adapters/cmt-benchmark/per-task.csv) and [recovery notes](https://huggingface.co/datasets/TrickyRex/cmt-benchmark-parity-experiments/blob/cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7/adapters/cmt-benchmark/report.md) cover the differences.
 
-To reproduce both sides, download the pinned scripts with the Hugging Face CLI. The [setup commands](https://huggingface.co/datasets/TrickyRex/cmt-benchmark-parity-experiments/blob/cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7/adapters/cmt-benchmark/reproduction/RUN.md#prepare-without-inference) install the measured Harbor revision in a separate environment and prepare the original runner. Use a clean working directory.
+The [original-runner fork](https://github.com/Robby955/cmt_benchmark_data/tree/257c77daaa66bd3e8286bd67820c91d206d72505/harbor-parity) contains the same 13 files as the pinned Hugging Face release. To reproduce both sides, download the scripts with the Hugging Face CLI. The [setup commands](https://huggingface.co/datasets/TrickyRex/cmt-benchmark-parity-experiments/blob/cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7/adapters/cmt-benchmark/reproduction/RUN.md#prepare-without-inference) install the measured Harbor revision in a separate environment and prepare the original runner. Use a clean working directory.
 
 ```bash
 hf download TrickyRex/cmt-benchmark-parity-experiments --repo-type dataset --revision cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7 --include "adapters/cmt-benchmark/reproduction/*" --local-dir cmt-evaluation
@@ -103,7 +103,7 @@ bash run.sh --live round1 round2 round3
 
 The [offline audit](https://huggingface.co/datasets/TrickyRex/cmt-benchmark-parity-experiments/blob/cdddb1d851aa1901a0afd9dbe5a890f46ac1f4d7/adapters/cmt-benchmark/README.md#check-the-saved-results) reproduces the scores from the published receipts without making model calls. For the adapter tests below, return to this adapter directory.
 
-For local checks without inference, use the Python environment containing Harbor and the OpenAI client.
+For local checks without inference, use the Harbor 0.28.0 environment above with `openai==2.24.0` and `httpx==0.28.1`. The request test uses `httpx.MockTransport`. To include the Docker regression for task 033, first generate the full dataset and set `export CMT_033_VERIFIER_IMAGE="$(docker build -q datasets/cmt-benchmark/cmt-033/tests)"`.
 
 ```sh
 PYTHONPATH="$PWD/src" python -m unittest discover -s tests -v
@@ -111,11 +111,14 @@ PYTHONPATH="$PWD/src" python -m unittest discover -s tests -v
 
 ## Notes & Caveats
 
+- [Standard CLI check](https://github.com/Robby955/harbor-index-adapters/blob/9c66fc4a584b1d1270773e8ba1742d7a7900d920/revision/codex/README.md). Harbor ran `codex@0.171.0` with `openrouter/openai/gpt-5.4-mini` at medium reasoning effort on the five sanity tasks. All five submitted answers received valid rewards, one correct, with no errors or retries. This separate check tests the installed agent. Only the single-turn comparison contributes to parity.
+- The [measured dataset](https://github.com/Robby955/harbor-datasets/tree/1cc8228fc127c60e7dbdb9434153affd15d720ee/datasets/cmt-benchmark) predates the verifier fix. On a worker timeout or nonzero exit the controller checks the reference in a fresh worker. If the reference passes, the submission scores zero as `ungraded`. A broken reference or persistent worker failure remains a trial error. [Replaying the 310 saved calls](https://github.com/Robby955/harbor-index-adapters/blob/9c66fc4a584b1d1270773e8ba1742d7a7900d920/revision/fidelity/REPLAY.md) reproduced every status and reward.
+- Two [upstream grading limitations](https://github.com/Robby955/harbor-index-adapters/blob/9c66fc4a584b1d1270773e8ba1742d7a7900d920/revision/fidelity/README.md) remain. Problem 001 can accept a repeated spin density. Problem 002 can reject reordered corners tied on the first coordinate. Both behaviors match the pinned grader. On problem 033 a tuple in place of a scalar now scores zero instead of losing the reward.
 - The upstream query configuration points to an older anonymous snapshot. This adapter uses the [corrected release](https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark#version-and-changelog). The single-question option in the upstream runner reindexes the selected prompt before reading the solution. This adapter carries each original index and its grading fields together.
 - Two source prompts, indices 18 and 28, contain formatting examples that coincide with their references. Both are preserved. As in the original, format and ordering can affect parsing.
 - The paper used human grading for some answers that failed to parse. The automated reward is provisional for such responses. Preserve the raw answers and report the ungraded count separately. A score with these responses counted as misses differs from a human-adjudicated score.
 - The verifier imports the upstream grading code without its API clients. It evaluates the transformed mathematical expressions with a restricted arithmetic interpreter in an unprivileged worker. Unsupported syntax can fail to parse. The worker agreed with the upstream scorer on 900 archived responses using their original metadata and 150 controls on this release. This check measures agreement on those cases only.
-- Both task containers run offline after the images build. Agents that need to install software over the network require a prepared image. The host-side agent makes a single inference request without tools.
+- Both containers default to offline operation. For the CLI check, mount the pinned Codex and ripgrep binaries read-only and allow only `openrouter.ai` during the agent phase. The linked scripts do this with web search disabled. The verifier remains offline. The host-side agent makes a single inference request without tools.
 
 ## Installation / Prerequisites
 
@@ -142,4 +145,4 @@ If a digest fails, check the source revision and filenames. If there is no rewar
 
 ## Authors & Contributions
 
-Haining Pan, James V. Roggeveen and coauthors developed CMT-Benchmark and its grading software. Rob Sneiderman implemented the Harbor adapter.
+Haining Pan, James V. Roggeveen and coauthors developed CMT-Benchmark and its grading software. Rob Sneiderman implemented the Harbor adapter. Contact [Robby955](https://github.com/Robby955) on [the adapter PR](https://github.com/harbor-index/adapters/pull/110).
