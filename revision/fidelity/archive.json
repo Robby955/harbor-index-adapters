@@ -1,0 +1,16 @@
+{
+  "actual_sha256": "ccfa5c9a26d885db94a44483ad1d115a334256f24ee82484369ee129fff5eb4c",
+  "archive": {
+    "correct": 95,
+    "incorrect": 707,
+    "ungraded": 98
+  },
+  "controls": {
+    "correct": 50,
+    "incorrect": 50,
+    "ungraded": 50
+  },
+  "expected_sha256": "ccfa5c9a26d885db94a44483ad1d115a334256f24ee82484369ee129fff5eb4c",
+  "matches": 1050,
+  "worker_sha256": "ef26469e2c7db480f4f653c70063937c1dd1a517cf6aa4ac3c1edf162d8745f9"
+}

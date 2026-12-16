@@ -1,0 +1,1311 @@
+{
+  "counts": {
+    "control/033": {
+      "correct": 1,
+      "ungraded": 1
+    },
+    "runs/round1/harbor": {
+      "correct": 23,
+      "incorrect": 22,
+      "ungraded": 5
+    },
+    "runs/round1/native": {
+      "correct": 25,
+      "incorrect": 20,
+      "ungraded": 5
+    },
+    "runs/round2/harbor": {
+      "correct": 25,
+      "incorrect": 21,
+      "missing": 1,
+      "ungraded": 3
+    },
+    "runs/round2/native": {
+      "correct": 26,
+      "incorrect": 21,
+      "ungraded": 3
+    },
+    "runs/round3/harbor": {
+      "correct": 26,
+      "incorrect": 19,
+      "missing": 1,
+      "ungraded": 4
+    },
+    "runs/round3/native": {
+      "correct": 27,
+      "incorrect": 19,
+      "ungraded": 4
+    },
+    "runs/sanity/harbor": {
+      "correct": 2,
+      "incorrect": 3
+    },
+    "runs/sanity/native": {
+      "correct": 1,
+      "incorrect": 3,
+      "ungraded": 1
+    }
+  },
+  "digests": {
+    "grade.py": "cdb6c9faf4646c4d8d3694e5e50a1b55b1d93d934e649a59007eb946c1150cf8",
+    "test.sh": "47a07c917df102525c31e72b1d908054ef279993081397c0f42f7d40ee992f6a",
+    "upstream/cmtbench/evaluator.py": "5295d421550736d6de3cec048c2ba6b244a16afcd59a44543cc3b0aa868fd675",
+    "upstream/cmtbench/parser.py": "f7d7d9aa229010ec1097aa52be6a814e6227252172affa3893d7a39eddc0b7b1",
+    "upstream/cmtbench/parser_rules.py": "856d29a2b2d7784162e1bd966295fa56aa3a9f1e4d4634b2397362dec6e40bbf",
+    "upstream/evaluate.py": "e4b387fe2cf8039d0a170f5694cfdafd424f994b685357f4bd788d5679915ee9",
+    "verifier_init.py": "4f069cafa5c14cce6d41a6d835ba3c7f8ba91ec7f6c0ceaae893b08ab8c6470e",
+    "worker.py": "ef26469e2c7db480f4f653c70063937c1dd1a517cf6aa4ac3c1edf162d8745f9"
+  },
+  "grades": {
+    "control/033/reference": [
+      "correct",
+      1
+    ],
+    "control/033/tuple": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/harbor/cmt-000": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-001": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-002": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/harbor/cmt-003": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-004": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-005": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-006": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-007": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-008": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-009": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-010": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-011": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/harbor/cmt-012": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-013": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-014": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-015": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-016": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-017": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-018": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-019": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-020": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-021": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-022": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-023": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/harbor/cmt-024": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-025": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-026": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-027": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-028": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-029": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-030": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-031": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-032": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-033": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-034": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-035": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-036": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-037": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/harbor/cmt-038": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-039": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-040": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-041": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-042": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-043": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-044": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-045": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-046": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-047": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-048": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-049": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/native/cmt-000": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-001": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-002": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/native/cmt-003": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-004": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-005": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-006": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-007": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-008": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-009": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-010": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-011": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/native/cmt-012": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-013": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-014": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/native/cmt-015": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-016": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-017": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-018": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-019": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-020": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-021": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-022": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-023": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/native/cmt-024": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-025": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-026": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-027": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-028": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-029": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-030": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-031": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-032": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-033": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-034": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-035": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-036": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-037": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-038": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-039": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-040": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-041": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-042": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-043": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-044": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-045": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-046": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-047": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-048": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-049": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/harbor/cmt-000": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-001": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-002": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/harbor/cmt-003": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-004": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-005": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-006": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-007": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-008": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-009": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-010": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-011": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-012": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-013": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-014": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-015": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-016": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-017": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-018": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-019": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-020": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-021": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-022": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-023": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/harbor/cmt-024": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-025": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-026": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-027": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-028": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-029": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-030": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-031": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-032": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-033": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-034": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-035": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-036": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-037": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-038": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-039": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-040": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-041": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-042": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-043": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-044": [
+      "missing",
+      0
+    ],
+    "runs/round2/harbor/cmt-045": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-046": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-047": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-048": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-049": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/native/cmt-000": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-001": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-002": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/native/cmt-003": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-004": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-005": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-006": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-007": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-008": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-009": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-010": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-011": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-012": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-013": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-014": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-015": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-016": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-017": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-018": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-019": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-020": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-021": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-022": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-023": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/native/cmt-024": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-025": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-026": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-027": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-028": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-029": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-030": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-031": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-032": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-033": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-034": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-035": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-036": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-037": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-038": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-039": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-040": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-041": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-042": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-043": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-044": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-045": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-046": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-047": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-048": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-049": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/harbor/cmt-000": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-001": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-002": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/harbor/cmt-003": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-004": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-005": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-006": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-007": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-008": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-009": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-010": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-011": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/harbor/cmt-012": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-013": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-014": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-015": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-016": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-017": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-018": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-019": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-020": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-021": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-022": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-023": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/harbor/cmt-024": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-025": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-026": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-027": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-028": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-029": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-030": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-031": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-032": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-033": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-034": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-035": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-036": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-037": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-038": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-039": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-040": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-041": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-042": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-043": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-044": [
+      "missing",
+      0
+    ],
+    "runs/round3/harbor/cmt-045": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-046": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-047": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-048": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-049": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/native/cmt-000": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-001": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-002": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/native/cmt-003": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-004": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-005": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-006": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-007": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-008": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-009": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-010": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-011": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-012": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-013": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-014": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-015": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-016": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-017": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-018": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-019": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-020": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-021": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-022": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-023": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/native/cmt-024": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-025": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-026": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-027": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-028": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-029": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-030": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-031": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-032": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-033": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-034": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-035": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-036": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-037": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/native/cmt-038": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-039": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-040": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-041": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-042": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-043": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-044": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-045": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-046": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-047": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-048": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-049": [
+      "ungraded",
+      0
+    ],
+    "runs/sanity/harbor/cmt-001": [
+      "incorrect",
+      0
+    ],
+    "runs/sanity/harbor/cmt-004": [
+      "correct",
+      1
+    ],
+    "runs/sanity/harbor/cmt-009": [
+      "incorrect",
+      0
+    ],
+    "runs/sanity/harbor/cmt-016": [
+      "incorrect",
+      0
+    ],
+    "runs/sanity/harbor/cmt-037": [
+      "correct",
+      1
+    ],
+    "runs/sanity/native/cmt-001": [
+      "incorrect",
+      0
+    ],
+    "runs/sanity/native/cmt-004": [
+      "correct",
+      1
+    ],
+    "runs/sanity/native/cmt-009": [
+      "incorrect",
+      0
+    ],
+    "runs/sanity/native/cmt-016": [
+      "incorrect",
+      0
+    ],
+    "runs/sanity/native/cmt-037": [
+      "ungraded",
+      0
+    ]
+  },
+  "submitted": 308,
+  "verified": 310
+}

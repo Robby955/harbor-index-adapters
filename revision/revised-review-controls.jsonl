@@ -1,0 +1,6 @@
+["001/reference", "correct", 1]
+["001/example", "correct", 1]
+["002/reference", "correct", 1]
+["002/example", "incorrect", 0]
+["033/reference", "correct", 1]
+["033/example", "ungraded", 0]

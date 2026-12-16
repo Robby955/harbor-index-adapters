@@ -1,0 +1,63 @@
+{
+  "count": 5,
+  "finished_at": "2026-12-16T13:40:36.136347",
+  "harbor": {
+    "git_commit_hash": "3fec2719c2e0e4270e55d771df5898557eeba9c0",
+    "is_editable": true,
+    "version": "0.28.0"
+  },
+  "job_id": "377b5f94-d7c8-451c-bb47-3d076befcc0f",
+  "lock_sha256": "da16f1c16f45a5f2970fd57864a98c6a7d8c14f11d97d82925df1e7f1bb14a5a",
+  "nop.png": "811fa8e93e5cc4a098466addf6ef5e95250d6b0c4092b09f50eb949e9d0bc1ff",
+  "nop.txt": "20ebb238414b0e0c801a49976217a79b18fc50e7639d68ae2abac06a04b0a9ab",
+  "result_sha256": "125358fa2d05d595d7f722966c2f87b4e3b81f9329d1db88870a31f6f1eec2ba",
+  "source_sha256": "52d029110dc8d315b3af5be3cff7e526f564365f0f8f4ae24dd4c93e539955b4",
+  "started_at": "2026-12-16T13:39:32.317752",
+  "trials": {
+    "cmt-001": {
+      "answer_sha256": null,
+      "digest": "sha256:7f327998b18e4e6e74feb48aa0638c0f542c89357077aa4a89db2ec802744a05",
+      "grade_sha256": "9e1ae4a4427af8f710eb978ebc8f3dc5ddcba1593429325b88c39470723f9846",
+      "result_sha256": "9d6dbd84dc837a4fd95d8aa9d15e71eb9d8fdffb1b81f5b7f421523f6c1017e1",
+      "reward": 0,
+      "status": "missing",
+      "trial": "cmt-001__NxiWAv4"
+    },
+    "cmt-004": {
+      "answer_sha256": null,
+      "digest": "sha256:b102ef4fe16b392f685627bb6f420e53ed96ec54d973b638a02a8521f02da697",
+      "grade_sha256": "eed20f59c9ffa29a38a369fe65a3737dfc566719440bafcf08e1f20dc29b041e",
+      "result_sha256": "7e062bf012b4a7e2b8bfbbf5ed6695395c14b9b475dfa4505ac0dfd4890588d7",
+      "reward": 0,
+      "status": "missing",
+      "trial": "cmt-004__9Gey9Su"
+    },
+    "cmt-009": {
+      "answer_sha256": null,
+      "digest": "sha256:1c3284b7e33f0377b96b106e0ebf2a90e0824c2c6dfd613fe07b63e1d5bb1918",
+      "grade_sha256": "a043ab9429a03b506af97418addca1f090479a5ebd8c409df55f7b99dbf6a6c9",
+      "result_sha256": "ec6bb212164d06366a59e91b3af805b5ecd11298530003a9bea9fefead3c0639",
+      "reward": 0,
+      "status": "missing",
+      "trial": "cmt-009__6h2B846"
+    },
+    "cmt-016": {
+      "answer_sha256": null,
+      "digest": "sha256:f9a753e15655266f5834bf3f40dd93c33517a92d50e674068c9620dc54180c4d",
+      "grade_sha256": "fb9dd649083bc0b361c441f14a492ed036991a025ace86f94155d27a81161701",
+      "result_sha256": "9a2613689b5cd3ebdbf762332d44a421cd7211e6b25ea08d5ac4c69eca8c6166",
+      "reward": 0,
+      "status": "missing",
+      "trial": "cmt-016__fGN4FFo"
+    },
+    "cmt-037": {
+      "answer_sha256": null,
+      "digest": "sha256:38959daeadc2f36f3731286ecb1187ff15ab40539684089c9214f9eb22ad222a",
+      "grade_sha256": "1c7bdfc421f5ab70901246a6a2f94c6cf6d24edcea68d4f10c14109528b2a647",
+      "result_sha256": "226771eff8295f83f5088157e73faa10c8783d9e7c9b348cab41c529a0a14e4f",
+      "reward": 0,
+      "status": "missing",
+      "trial": "cmt-037__t2CTekv"
+    }
+  }
+}
