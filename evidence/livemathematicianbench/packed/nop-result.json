@@ -1,0 +1,47 @@
+{
+    "schema_version": 1,
+    "id": "1996a551-c69e-4f3c-972b-56f56460178b",
+    "started_at": "2026-12-16T18:19:39.625578",
+    "updated_at": "2026-12-16T18:20:03.231544",
+    "finished_at": "2026-12-16T18:20:03.231544",
+    "n_total_trials": 8,
+    "stats": {
+        "n_completed_trials": 8,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "nop__livemathematicianbench-parity": {
+                "n_trials": 8,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "lmb-2606-19742v1-alt1__nYRojuJ",
+                            "lmb-2606-24425v1-alt1__7npGpNw",
+                            "lmb-2606-24733v1-alt1__9qqNoN5",
+                            "lmb-2606-25857v2-alt1__TTgDeoR",
+                            "lmb-2606-28767v1-alt1__dtLudS3",
+                            "lmb-2606-29866v1-alt1__2M7Pi5f",
+                            "lmb-2606-30213v1-alt1__wdH822D",
+                            "lmb-2607-00123v1-orig__cpqbv8d"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

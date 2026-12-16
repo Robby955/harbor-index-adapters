@@ -1,0 +1,59 @@
+{
+  "agent": "nop",
+  "harbor": "3fec2719c2e0e4270e55d771df5898557eeba9c0",
+  "count": 8,
+  "errors": 0,
+  "retries": 0,
+  "archive_mtime": 0,
+  "job_sha256": "3e04e7ca5056206d7b0b940dba00ca93b3327c684ca1bb3b18f1fb5895495b4b",
+  "records": {
+    "lmb-2606-19742v1-alt1": {
+      "digest": "sha256:020129f4c2c6c20d6da85add6d887f8f4c7d70cae4be75aa630a2a1e05b1a1d7",
+      "task_checksum": "3e5275f664cb52c777114bc316a0f15b6515a0653721e02fb2ecd83e8bbeec12",
+      "reward": 0,
+      "answer_sha256": null
+    },
+    "lmb-2606-24425v1-alt1": {
+      "digest": "sha256:00b59fe47c50eb9f86a73fed6acb5300c5511e760c93d93183c92ad69670a6b8",
+      "task_checksum": "7f859e6eaa9120c88320bcdf25e0d1fb4aee71495fb0128f51ec99cf62f8b222",
+      "reward": 0,
+      "answer_sha256": null
+    },
+    "lmb-2606-24733v1-alt1": {
+      "digest": "sha256:d31d2df401c866adcf5a774e0f8d910fefcb4dfc33e2e1ac19385ec6c168cde9",
+      "task_checksum": "c51ecef30f6f8ae9a93299dfe445d2c58302f1a2751fde469ef96b72313ce2e5",
+      "reward": 0,
+      "answer_sha256": null
+    },
+    "lmb-2606-25857v2-alt1": {
+      "digest": "sha256:97b3ff4495d77903610d0ab67b07f08a5a625da38f6790212e8c8c3019e05325",
+      "task_checksum": "8f1f632a3b725f84ccb9a54ae573be4e44ebd18ae311eddf1a24b1d8aad13cce",
+      "reward": 0,
+      "answer_sha256": null
+    },
+    "lmb-2606-28767v1-alt1": {
+      "digest": "sha256:58f31fa0c3d80469db850eb36f5e46a495100215fa2d6e9314092efef211cf2a",
+      "task_checksum": "36d7e68cb0a5dd456d1f7948b2f6c0905b5321949b215e85517a21c9c675cf64",
+      "reward": 0,
+      "answer_sha256": null
+    },
+    "lmb-2606-29866v1-alt1": {
+      "digest": "sha256:6afb4038285410d8748f90c2f6f2c897988f7c2e5fb0f28f5a6a1a2ff6969535",
+      "task_checksum": "74ea0dfa8f475633debd9f820b0811dfabdaede0c24d1bb6af053f34f4766b1c",
+      "reward": 0,
+      "answer_sha256": null
+    },
+    "lmb-2606-30213v1-alt1": {
+      "digest": "sha256:e0a5f2ed891edfb59f3fe8a9c4bac80496ae4aee28fc4b046892449ded4e9cfd",
+      "task_checksum": "b1da9c64126aca2ea6d28c32fefbc9b39fa2543c9c5c5b039396c0065a170ab6",
+      "reward": 0,
+      "answer_sha256": null
+    },
+    "lmb-2607-00123v1-orig": {
+      "digest": "sha256:a20e0dce787087aab0afa11b219cf7e6a40ebf655148d608b20512c284137d0f",
+      "task_checksum": "82f3a3002d9b56156d92b8be7d63c0d3a857b1dd9cc16123bfa964b8552af35c",
+      "reward": 0,
+      "answer_sha256": null
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "task_name": "livemathematicianbench/lmb-2606-13199v1-alt1",
+  "task_checksum": "a73ef6eddb37549df0e84817f2f76e4a5c815dcd116462343572cb6c5a591eca",
+  "started_at": "2026-12-16T23:19:05.341141Z",
+  "finished_at": "2026-12-16T23:20:31.986865Z",
+  "agent_info": {
+    "name": "codex",
+    "version": "0.171.0",
+    "model_info": {
+      "name": "openai/gpt-5.4-mini",
+      "provider": "openrouter"
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "verifier_result": {
+    "rewards": {
+      "reward": 1.0
+    }
+  },
+  "reward_valid": true,
+  "exception_info": null,
+  "job": "lmb-cli",
+  "task_digest": "sha256:db85155291fca05839337fc78fb3ff788d84643007be0739b012f540dcac5ddd",
+  "answer": "\\boxed{B}",
+  "answer_sha256": "9129bb9962b1340f34cae443c372aa39bec5edf67464ce020519a79e11378247",
+  "reward_txt": "1\n",
+  "usage": {
+    "n_input_tokens": 24201,
+    "n_cache_tokens": 15872,
+    "n_output_tokens": 8102,
+    "cost_usd": 0.04389615
+  },
+  "archive_sha256": "5ec3bfad91c364f9ffb3ed457ca2a885ff0cf791b7b7fb755894a9742b4d9dbf"
+}

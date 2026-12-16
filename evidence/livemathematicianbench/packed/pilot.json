@@ -1,0 +1,50 @@
+{
+  "file_mtime": 0,
+  "tests": {
+    "Dockerfile": "57662c5721495aa4cbe7a03dbfa85986b9253df00dfde15d29408505ac57d847",
+    "grade.py": "9aaec085b15a882ac2a165c9131b2e1ebb43598abee6459b5c94264eb44cf070",
+    "test.sh": "7894d5833189aad6f461b49ea2fab60b5859d728303fc0636fc965437f919f27"
+  },
+  "tasks": {
+    "lmb-2606-19742v1-alt1": {
+      "archive_sha256": "76d8479dcd80380add2d3872a6f5f12d7bf70edb6547e99762bd7a65ea9c5951",
+      "digest": "020129f4c2c6c20d6da85add6d887f8f4c7d70cae4be75aa630a2a1e05b1a1d7",
+      "files": 7
+    },
+    "lmb-2606-29866v1-alt1": {
+      "archive_sha256": "ad9a4a4e4e30c6e90691c321113d03a23f26108df0930c5e796a2ced106cf96d",
+      "digest": "6afb4038285410d8748f90c2f6f2c897988f7c2e5fb0f28f5a6a1a2ff6969535",
+      "files": 7
+    },
+    "lmb-2606-24425v1-alt1": {
+      "archive_sha256": "93cff81cedfbf410dbe9acd34712cd2a83618c119c3ef7797280749bd81d51da",
+      "digest": "00b59fe47c50eb9f86a73fed6acb5300c5511e760c93d93183c92ad69670a6b8",
+      "files": 7
+    },
+    "lmb-2606-24733v1-alt1": {
+      "archive_sha256": "718eab9f1fe4ae98ff6d2d677e70cd206e7f4fbedca43642e8e61578e83c3925",
+      "digest": "d31d2df401c866adcf5a774e0f8d910fefcb4dfc33e2e1ac19385ec6c168cde9",
+      "files": 7
+    },
+    "lmb-2606-28767v1-alt1": {
+      "archive_sha256": "8ec7ecdabeff414914e6c5838043b97f2c8ff3266db2d22802f418e4b26e6622",
+      "digest": "58f31fa0c3d80469db850eb36f5e46a495100215fa2d6e9314092efef211cf2a",
+      "files": 7
+    },
+    "lmb-2607-00123v1-orig": {
+      "archive_sha256": "7ce380a12a7d311a484a61836459f56aa064430d201af87231af791d64cb637b",
+      "digest": "a20e0dce787087aab0afa11b219cf7e6a40ebf655148d608b20512c284137d0f",
+      "files": 7
+    },
+    "lmb-2606-25857v2-alt1": {
+      "archive_sha256": "97ea1ebbacaeeacb5fd39d73b33af8b2cc2aa618af4b5334e23ff719ece7b63c",
+      "digest": "97b3ff4495d77903610d0ab67b07f08a5a625da38f6790212e8c8c3019e05325",
+      "files": 7
+    },
+    "lmb-2606-30213v1-alt1": {
+      "archive_sha256": "3153b38aaee612c704e2d46250bf62ebe262d1e196aac4a97d16334f3eb28c86",
+      "digest": "e0a5f2ed891edfb59f3fe8a9c4bac80496ae4aee28fc4b046892449ded4e9cfd",
+      "files": 7
+    }
+  }
+}

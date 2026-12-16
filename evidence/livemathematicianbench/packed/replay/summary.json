@@ -1,0 +1,61 @@
+{
+  "image": "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "input_sha256": {
+    "measurements.csv": "5deeee0bebfe448be10e3f04a269fb08ca93d20b11d110179c32445084388c42",
+    "harbor_parity/round1/final-answers.zip": "afeff807ffb32fac0bee2c6d88f239b4f78ce25983e95d30fe6296602258ba37",
+    "harbor_parity/round2/final-answers.zip": "6b67951051de12ded5080f98f087e44ed8c1c30b2351bc4e05ee8c3ddc2e495e",
+    "harbor_parity/round3/final-answers.zip": "8a31c3bbd22210329817f1ba9f6410b6aea1a43a79fd8401577a6c0776a1e647",
+    "codex/trials/lmb-2606-12181v2-alt1.json": "0efc3d15aadd3c743bfb88ce5c6d43627475e6619ae68fad2fe4f64a3be53a60",
+    "codex/trials/lmb-2606-12659v1-alt1.json": "62e0b4c360b854b2f9ebf2898a24c3b33f4af48117391b0c74e150aa044b4eec",
+    "codex/trials/lmb-2606-13199v1-alt1.json": "54b41666a1daad28247a46b46f696aefc680ecb38324537f04dd4f1c462e95c2",
+    "codex/trials/lmb-2606-27066v1-alt1.json": "195ccb86b61fe9c71c1b957666921e7fff9475c5494b0ab46b1a70ae6b6e9564",
+    "codex/trials/lmb-2606-28211v1-orig.json": "7f1a3cc6444c1e3cb9aff5dc5dcf6048027484433781885f35d7e0195ef50d86"
+  },
+  "verifier_sha256": {
+    "Dockerfile": "57662c5721495aa4cbe7a03dbfa85986b9253df00dfde15d29408505ac57d847",
+    "grade.py": "9aaec085b15a882ac2a165c9131b2e1ebb43598abee6459b5c94264eb44cf070",
+    "test.sh": "7894d5833189aad6f461b49ea2fab60b5859d728303fc0636fc965437f919f27"
+  },
+  "tasks": 116,
+  "matched_saved_rewards": 701,
+  "scores": {
+    "native/round1": {
+      "count": 116,
+      "correct": 54
+    },
+    "harbor/round1": {
+      "count": 116,
+      "correct": 48
+    },
+    "native/round2": {
+      "count": 116,
+      "correct": 49
+    },
+    "harbor/round2": {
+      "count": 116,
+      "correct": 52
+    },
+    "native/round3": {
+      "count": 116,
+      "correct": 53
+    },
+    "harbor/round3": {
+      "count": 116,
+      "correct": 51
+    },
+    "codex": {
+      "count": 5,
+      "correct": 1
+    }
+  },
+  "controls": {
+    "literal_boxed_A": "1",
+    "backspace_oxed_A": "0",
+    "plain_A": "1",
+    "wrong_key": "0",
+    "missing_key": "rejected",
+    "invalid_key": "rejected"
+  },
+  "manifest_sha256": "aac638bed8f4d4b4add0363b84aaa3b632f27f578d4d7cb4ca134c3307d0cc5b",
+  "replay_csv_sha256": "91c6810218a58d6b3b4de6f7fabf4869e84ec7a40448a31777bc87cc5f5e8e22"
+}
