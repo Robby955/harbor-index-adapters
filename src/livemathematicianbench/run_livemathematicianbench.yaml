@@ -18,8 +18,12 @@ agents:
   #     profile: deepinfra-fp8
   # Use Harbor with the dspy extra, Deno and OPENROUTER_API_KEY on the host.
   # - name: dspy-rlm
-  #   model_name: openrouter/deepseek/deepseek-v4.1-flash-1214
+  #   model_name: openrouter/openai/gpt-4.1-mini
   #   kwargs:
   #     working_dir: /workspace
+# For dspy-rlm, set n_concurrent_trials above to 1, use the sanity path
+# datasets/livemathematicianbench-sanity below and uncomment this top-level key.
+# extra_instructions:
+#   - Use the provided write_file tool to save /logs/artifacts/answer.txt in the task container before SUBMIT. Python open() writes to a different filesystem.
 datasets:
   - path: datasets/livemathematicianbench

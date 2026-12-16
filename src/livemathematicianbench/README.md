@@ -8,7 +8,7 @@ This adapter converts all 116 questions from the June 2026 hard split of LiveMat
 
 [He et al.](https://arxiv.org/abs/2604.01754) use recent mathematical research to build questions for evaluating mathematical reasoning. This adapter covers the multiple-choice evaluation in the [June split](https://huggingface.co/datasets/hendrydong/livemath-v7-2603-2606/tree/9484874c918ce53b23f2195a27edcd78361369f9/202606/hard).
 
-The [v7 release](https://huggingface.co/datasets/hendrydong/livemath-v7-2603-2606/blob/9484874c918ce53b23f2195a27edcd78361369f9/README.md) contains 431 hard questions. I chose June, the latest complete month in that release, to evaluate one monthly set in full. This excludes March (112), April (108) and May (95). Compare these results with the June column only. The overall leaderboard uses all four months.
+The [bench-pool entry](https://harbor-index.github.io/bench-pool/#/b/bp-000402) describes a 177-question hard set. The [v7 release](https://huggingface.co/datasets/hendrydong/livemath-v7-2603-2606/blob/9484874c918ce53b23f2195a27edcd78361369f9/README.md) contains 431 hard questions. I chose June, the latest complete month in that release, to evaluate one monthly set in full. This excludes March (112), April (108) and May (95). Compare these results with the June column only. The overall leaderboard uses all four months.
 
 ## Adapter Features
 
@@ -56,6 +56,17 @@ harbor run -p datasets/livemathematicianbench -a livemathematicianbench.agent:Si
 
 Run `harbor run -c run_livemathematicianbench.yaml` for the oracle. To change agents, replace the oracle entry with a commented example in the YAML file. Keep credentials on the host. The task and verifier containers have no network access. Agents that download tools during setup need those tools in the image beforehand.
 
+For a [five-task check with Harbor's built-in DSPy agent](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/648953f7eb022e1c9233881da23e02031e1a564d/adapters/livemathematicianbench/standard-agent/README.md), install Harbor with the `dspy` extra and Deno on the host. Set `OPENROUTER_API_KEY` there. The agent's Python interpreter and the container have different filesystems. Use the file tool to submit the answer.
+
+```bash
+harbor run -p datasets/livemathematicianbench-sanity -a dspy-rlm \
+  -m openrouter/openai/gpt-4.1-mini --ak working_dir=/workspace \
+  --extra-instruction 'Use the provided write_file tool to save /logs/artifacts/answer.txt in the task container before SUBMIT. Python open() writes to a different filesystem.' \
+  -n 1 --max-retries 0
+```
+
+With this instruction the agent submitted all five files and earned two correct answers. Without it, the same model submitted no files. DeepSeek submitted four files without the extra instruction and had one parse error. These checks use the same offline tasks and separate verifier. They are excluded from the one-turn comparison.
+
 ## Usage: Create Task Directories
 
 ```bash
@@ -70,7 +81,7 @@ The default split is `202606`. To work offline, save the pinned input as `lm/har
 
 [Original benchmark](https://github.com/LinyangHe/LiveMathematicianBench) · [Native evaluation code in the adapter fork](https://github.com/Robby955/harbor-index-adapters/blob/21b71edf77598e867baee043af0b312987690da2/evidence/livemathematicianbench/proof/native.py) · [Adapter PR](https://github.com/harbor-index/adapters/pull/101) · [Dataset PR](https://github.com/harbor-framework/harbor-datasets/pull/371) · [Parity PR](https://huggingface.co/datasets/harborframework/parity-experiments/discussions/368) · [Experiment files](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/tree/b1185d153cf7700b3246970608fb26446b5e2cbd/adapters/livemathematicianbench)
 
-The [selection](https://github.com/Robby955/harbor-index-adapters/blob/21b71edf77598e867baee043af0b312987690da2/evidence/livemathematicianbench/selection.json) was fixed before any model calls. The converter sorts by prompt length, breaks ties by source ID, then splits the questions into four groups of 29. Within each group it ranks the IDs by the SHA-256 hash of `lmb-v7:` followed by the ID. The first two questions per group form the comparison set. Five different questions were used for preliminary checks.
+The [selection](https://github.com/Robby955/harbor-index-adapters/blob/21b71edf77598e867baee043af0b312987690da2/evidence/livemathematicianbench/selection.json) was fixed before any model calls. The converter sorts by prompt length, breaks ties by source ID, then splits the questions into four groups of 29. Within each group it ranks the IDs by the SHA-256 hash of `lmb-v7:` followed by the ID. The first two questions per group form the comparison set. Five different questions were used for [preliminary checks](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/648953f7eb022e1c9233881da23e02031e1a564d/adapters/livemathematicianbench/sanity/README.md).
 
 | Agent | Model | Metric | Runs | Dataset Size | Original (mean ± SEM) | Harbor (mean ± SEM) |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -117,6 +128,7 @@ Task generation requires Python 3.11 or later and uv. Docker is required to run 
 
 - A digest mismatch means the input bytes differ from the pinned release. Download that exact revision and check the local filename.
 - If a destination contains another split, choose a fresh output directory. Regenerate an existing matching split with `--overwrite` only when those files can be replaced.
+- An absent API key or invalid host setting stops the agent before grading. The [missing-key control](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/648953f7eb022e1c9233881da23e02031e1a564d/adapters/livemathematicianbench/missing-key/result.json) has no verifier result.
 - If a call fails, check the trial exception and the saved answer before interpreting a zero. The paired runner stops on incomplete results. Keep every scored response.
 
 ## Citation
