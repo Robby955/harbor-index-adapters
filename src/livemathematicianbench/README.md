@@ -32,7 +32,7 @@ lmb-2606-19742v1-alt1/
     └── test.sh
 ```
 
-The source ID stays in `task.toml`. The reference solution writes the shuffled answer letter. The oracle therefore checks the answer key, file transfer and verifier.
+The source ID stays in `task.toml`. Harbor passes `GOLD_LETTER` from `[verifier].env` to the separate verifier when it runs. The agent container receives neither that variable nor the task manifest. The key remains visible to anyone who downloads the public dataset. The oracle writes the shuffled letter to the answer file.
 
 ## Run Evaluation / Harness
 
@@ -43,7 +43,7 @@ harbor run -p datasets/livemathematicianbench -a oracle -n 4 --max-retries 0
 harbor run -p datasets/livemathematicianbench-parity -a nop -n 2 --max-retries 0
 ```
 
-The [oracle job](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/b1185d153cf7700b3246970608fb26446b5e2cbd/adapters/livemathematicianbench/oracle/result.json) earned reward 1 on all 116 tasks. All eight blank controls earned 0.
+The [packaged oracle run](https://github.com/Robby955/harbor-index-adapters/blob/ed7808ff7760c51b7305301732a2e6fe85cef15c/evidence/livemathematicianbench/packed/oracle.json) earned 1 on all 116 tasks and [all eight blank controls](https://github.com/Robby955/harbor-index-adapters/blob/ed7808ff7760c51b7305301732a2e6fe85cef15c/evidence/livemathematicianbench/packed/nop.json) earned 0. I used Harbor’s publisher to create local archives, extracted them with zero file timestamps and ran both jobs on the extracted tasks. [Reproduction steps](https://github.com/Robby955/harbor-index-adapters/blob/ed7808ff7760c51b7305301732a2e6fe85cef15c/evidence/livemathematicianbench/packed/README.md) include the task digests.
 
 For a paid single-turn run, set `LMB_API_KEY` in your shell. The profile requires OpenRouter and selects DeepInfra FP8 only, with no fallback. It requires support for the requested parameters, caps the prompt and completion prices at USD 0.20 and 0.60 per million tokens respectively and allows up to 65,536 output tokens. Omitting the profile uses the endpoint defaults.
 
@@ -56,7 +56,9 @@ harbor run -p datasets/livemathematicianbench -a livemathematicianbench.agent:Si
 
 Run `harbor run -c run_livemathematicianbench.yaml` for the oracle. To change agents, replace the oracle entry with a commented example in the YAML file. Keep credentials on the host. The YAML key `extra_instructions` applies to every agent in a job. Use it only for the DSPy example. Remove it before switching back to `SingleTurnAgent` so the prompt matches the original.
 
-The task and verifier run offline because the answer key is public. The oracle, `SingleTurnAgent` and `dspy-rlm` work with the supplied image. In `harbor run --install-only` checks on `lmb-2606-27329v2-alt1`, both `codex` and `claude-code` failed to download dependencies, and `terminus-2` could not start `tmux`. To try these agents offline, build a separate image with their tools installed in advance. Changing the Dockerfile changes the task digest.
+The agent and verifier default to offline operation. The oracle, `SingleTurnAgent` and `dspy-rlm` work with the supplied image. In the initial offline installation checks, Codex and Claude Code could not download dependencies and Terminus 2 could not start `tmux`.
+
+For [Codex setup and results](https://github.com/Robby955/harbor-index-adapters/blob/ed7808ff7760c51b7305301732a2e6fe85cef15c/evidence/livemathematicianbench/packed/codex/README.md), mount the pinned Codex 0.171.0 and ripgrep binaries read-only with `--mounts "$(cat mounts.json)"`. Use `--allow-agent-host openrouter.ai` for inference and disable web search. The linked scripts prepare the mounts and run the five sanity tasks with `openrouter/openai/gpt-5.4-mini`. All five produced valid rewards on the updated packages, with 2 correct and no errors or retries. The verifier stayed offline. This check is separate from parity.
 
 For a [five-task check with Harbor's built-in DSPy agent](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/648953f7eb022e1c9233881da23e02031e1a564d/adapters/livemathematicianbench/standard-agent/README.md), install Harbor with the `dspy` extra and Deno on the host. Set `OPENROUTER_API_KEY` there. The agent's Python interpreter and the container have different filesystems. Use the file tool to submit the answer.
 
@@ -103,7 +105,7 @@ cd evidence/adapters/livemathematicianbench/june-116
 python3 check_full.py
 ```
 
-To reproduce both sides from the same directory, set `LMB_API_KEY` on the host. The preparation step downloads the pinned inputs and checks the generated tasks. The last command makes paid calls.
+The [upstream fork](https://github.com/Robby955/LiveMathematicianBench/tree/48d546dbbc0bd4599e0d0449a0143a8201140e92/harbor-parity) contains the measured native runner and setup scripts. To reproduce both sides from the same directory, set `LMB_API_KEY` on the host. The preparation step downloads the pinned inputs and checks the generated tasks. The last command makes paid calls.
 
 ```bash
 (cd reproduction && bash prepare.sh)
@@ -112,6 +114,8 @@ bash reproduce.sh
 
 ## Notes & Caveats
 
+- The [initial tasks](https://github.com/Robby955/harbor-datasets/tree/88a06a04b6dbe318ff943392ae908656dd504ee8/datasets/livemathematicianbench) put the key in `test.sh`. Docker could reuse a different task’s script after [archive timestamps were reset](https://github.com/harbor-framework/harbor/issues/3827). All verifier build inputs are now identical across tasks. [Replaying the saved submissions](https://github.com/Robby955/harbor-index-adapters/blob/ed7808ff7760c51b7305301732a2e6fe85cef15c/evidence/livemathematicianbench/packed/replay/README.md) reproduced all 696 paired scores and all five earlier Codex scores.
+- Some shells and Python string literals interpret `\b` in `\boxed{A}` as a backspace. A backspace followed by `oxed{A}` scores zero under the upstream rules. In a shell, write the backslash literally with `printf '%s' '\boxed{A}' > /logs/artifacts/answer.txt`. In Python use a raw string such as `r"\boxed{A}"`.
 - The comparison is independent. Confirmation of the June scope and agent settings is pending. The native runner loads seven functions from the pinned source and replaces the Azure setup. Both paths use OpenRouter with DeepInfra FP8 only, medium reasoning requested and a 65,536-token output limit. Upstream allows up to eight attempts on retryable errors with a 120-second timeout. Both paths used one attempt and a 600-second HTTP timeout.
 - Docker ran out of networks when two Harbor batches overlapped. In round two, ten tasks needed a new container before inference and four needed verification of a saved answer. [Harbor regraded all 116 saved answers](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/1c8b1006b89c322985e32c028e4bc26e3172f926/adapters/livemathematicianbench/june-116/harbor_parity/round2/provenance.json) and reproduced every existing score. Round three restarted before sending a Harbor request. No model response was resampled. Run the Harbor jobs sequentially.
 - Three rate-limited calls during the [original sanity check](https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/1c8b1006b89c322985e32c028e4bc26e3172f926/adapters/livemathematicianbench/sanity/README.md) returned no answers. Only those requests were repeated.

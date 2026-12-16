@@ -8,11 +8,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from livemathematicianbench import adapter
+import livemathematicianbench.adapter as lmb_adapter
 from livemathematicianbench.main import main
 from livemathematicianbench.single_turn import SYSTEM, ConfigurationError, request_for
 
-GRADE = runpy.run_path(str(adapter.TEMPLATE / "tests/grade.py"))
+GRADE = runpy.run_path(str(lmb_adapter.TEMPLATE / "tests/grade.py"))
 UID = "2606.27329v2::alt1"
 SLUG = "lmb-2606-27329v2-alt1"
 
@@ -39,7 +39,7 @@ class Tests(unittest.TestCase):
 
     def generate(self, *args):
         with (
-            patch.object(adapter, "load_june", return_value=[record()]),
+            patch.object(lmb_adapter, "load_june", return_value=[record()]),
             patch(
                 "sys.argv",
                 ["livemathematicianbench", "--output-dir", str(self.out), *args],
@@ -61,7 +61,11 @@ class Tests(unittest.TestCase):
         for text in ["HIDDEN", "SECRET", UID, "answer.txt", "livemathematicianbench"]:
             self.assertNotIn(text, prompt)
         self.assertIn("\\boxed{B}", (self.dest / "solution/solve.sh").read_text())
-        self.assertIn("answer.txt B >", (self.dest / "tests/test.sh").read_text())
+        config = tomllib.loads((self.dest / "task.toml").read_text())
+        self.assertEqual(config["verifier"]["env"], {"GOLD_LETTER": "B"})
+        self.assertIn(
+            'answer.txt "$GOLD_LETTER" >', (self.dest / "tests/test.sh").read_text()
+        )
         with self.assertRaises(ConfigurationError):
             request_for(instruction + "unexpected", "pinned-model")
 
@@ -83,29 +87,53 @@ class Tests(unittest.TestCase):
         )
         self.assertTrue(os.access(self.dest / "tests/test.sh", os.X_OK))
 
+    def test_shared_verifier_build_context(self):
+        # Publisher archives set every file timestamp to zero. Docker must
+        # see the same input bytes even when the correct letter changes.
+        rows = [record(), dict(record(), id="2606.27329v2::alt2")]
+        with patch.object(lmb_adapter, "load_june", return_value=rows):
+            lmb_adapter.LiveMathematicianBenchAdapter(self.out).run()
+        contexts = []
+        for task, gold in zip(sorted(self.out.iterdir()), "BC", strict=True):
+            config = tomllib.loads((task / "task.toml").read_text())
+            self.assertEqual(config["verifier"].pop("env"), {"GOLD_LETTER": gold})
+            self.assertNotIn("GOLD_LETTER", str(config))
+            self.assertIn(
+                "\\boxed{" + gold + "}", (task / "solution/solve.sh").read_text()
+            )
+            contexts.append(
+                {
+                    f.relative_to(task): (f.read_bytes(), f.stat().st_mode)
+                    for root in ("tests", "environment")
+                    for f in (task / root).rglob("*")
+                    if f.is_file()
+                }
+            )
+        self.assertEqual(contexts[0], contexts[1])
+
     def test_refuse_bad_data(self):
         with self.assertRaises(FileNotFoundError):
-            adapter.load_june(self.root)
+            lmb_adapter.load_june(self.root)
         (self.root / "hard-202606.json").write_text("[]")
         with self.assertRaisesRegex(ValueError, "SHA-256"):
-            adapter.load_june(self.root)
+            lmb_adapter.load_june(self.root)
         row = record()
         row["mcq"]["choices"][0]["text"] = "two"
         with self.assertRaisesRegex(ValueError, "Invalid multiple-choice"):
-            adapter.Question.from_record(row)
+            lmb_adapter.Question.from_record(row)
         with self.assertRaisesRegex(ValueError, "Invalid source ID"):
-            adapter.Question.from_record(dict(record(), id="../outside"))
+            lmb_adapter.Question.from_record(dict(record(), id="../outside"))
 
     def test_reject_unknown_and_duplicate_ids(self):
-        with patch.object(adapter, "load_june", return_value=[record()]):
+        with patch.object(lmb_adapter, "load_june", return_value=[record()]):
             for opts in ({"limit": 0}, {"task_ids": ["missing"]}):
                 with self.assertRaises(ValueError):
-                    adapter.LiveMathematicianBenchAdapter(self.out, **opts).run()
+                    lmb_adapter.LiveMathematicianBenchAdapter(self.out, **opts).run()
         with (
-            patch.object(adapter, "load_june", return_value=[record(), record()]),
+            patch.object(lmb_adapter, "load_june", return_value=[record(), record()]),
             self.assertRaisesRegex(ValueError, "Duplicate"),
         ):
-            adapter.questions("202606", None)
+            lmb_adapter.questions("202606", None)
         self.assertFalse(self.out.exists())
 
     def test_overwrite_and_link_protection(self):
@@ -125,22 +153,24 @@ class Tests(unittest.TestCase):
         self.assertEqual(save.read_bytes(), previous)
 
     def regenerate(self, overwrite):
-        with patch.object(adapter, "load_june", return_value=[record()]):
-            adapter.LiveMathematicianBenchAdapter(self.out, overwrite=overwrite).run()
+        with patch.object(lmb_adapter, "load_june", return_value=[record()]):
+            lmb_adapter.LiveMathematicianBenchAdapter(
+                self.out, overwrite=overwrite
+            ).run()
 
     def test_selection_is_label_and_row_order_independent(self):
-        items = [adapter.Question(str(i), "x" * i, "A") for i in range(116)]
-        sample = adapter.sample(items, "parity")
-        sanity = adapter.sample(items, "sanity")
+        items = [lmb_adapter.Question(str(i), "x" * i, "A") for i in range(116)]
+        sample = lmb_adapter.sample(items, "parity")
+        sanity = lmb_adapter.sample(items, "sanity")
         self.assertEqual(
             (len(sample), len(sanity), len(set(sample + sanity))), (8, 5, 13)
         )
         reversed_items = [
-            adapter.Question(q.source_id, q.prompt, "E") for q in reversed(items)
+            lmb_adapter.Question(q.source_id, q.prompt, "E") for q in reversed(items)
         ]
         self.assertEqual(
             [q.source_id for q in sample],
-            [q.source_id for q in adapter.sample(reversed_items, "parity")],
+            [q.source_id for q in lmb_adapter.sample(reversed_items, "parity")],
         )
         self.assertEqual(
             [len(q.prompt) // 29 for q in sample], [0, 0, 1, 1, 2, 2, 3, 3]
@@ -156,6 +186,7 @@ class Tests(unittest.TestCase):
             ("", None),
             ("AB", None),
             (r"\boxed{F}", None),
+            ("\x08oxed{A}", None),
         ]:
             self.assertEqual(GRADE["extract_answer"](text), expected)
 

@@ -197,10 +197,11 @@ class LiveMathematicianBenchAdapter:
                     .replace("{source_id}", q.source_id)
                     .replace("{month}", DEFAULT)
                     .replace("{url}", SOURCE)
+                    .replace("{gold}", q.gold)
                 )
             elif rel.name == "instruction.md":
                 body = body.format(prompt=q.prompt)
-            elif rel.suffix == ".sh":
+            elif rel == Path("solution/solve.sh"):
                 body = body.replace("GOLD_LETTER", q.gold)
             path = self.output_dir / q.slug / rel
             path.parent.mkdir(parents=True, exist_ok=True)

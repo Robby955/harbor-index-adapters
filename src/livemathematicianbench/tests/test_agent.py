@@ -4,6 +4,7 @@ import asyncio
 import json
 import os
 import unittest
+from functools import partial
 from importlib.util import find_spec
 from pathlib import Path
 from unittest.mock import patch
@@ -61,15 +62,17 @@ class RequestSettings(unittest.TestCase):
             make_client(PARITY_PROFILE)
 
 
-@unittest.skipUnless(
-    find_spec("harbor") and find_spec("openai"), "Needs the Harbor evaluation runtime"
-)
+HAS_RUNTIME = find_spec("harbor") is not None and find_spec("openai") is not None
+if HAS_RUNTIME:
+    with patch.dict(os.environ, LITELLM_LOCAL_MODEL_COST_MAP="True"):
+        from livemathematicianbench.agent import SingleTurnAgent
+
+
+@unittest.skipUnless(HAS_RUNTIME, "Needs the Harbor evaluation runtime")
 class AgentTests(unittest.TestCase):
     def test_extra_instructions_stop_before_inference_and_grading(self):
         from harbor.agents.installed.base import AgentAuthenticationError
         from harbor.models.trial.error_policy import policy_for
-
-        from livemathematicianbench.agent import SingleTurnAgent
 
         agent = SingleTurnAgent(logs_dir=Path("."), model_name="model")
         instruction = "Question" + SUFFIX + "\n\nUse the write_file tool."
@@ -92,8 +95,6 @@ class AgentTests(unittest.TestCase):
         )
         from harbor.models.trial.error_policy import policy_for
 
-        from livemathematicianbench.agent import SingleTurnAgent
-
         for model, key, url, error in [
             (None, "local", OPENROUTER_URL, ModelNotFoundError),
             ("model", "", OPENROUTER_URL, AgentAuthenticationError),
@@ -115,8 +116,7 @@ class AgentTests(unittest.TestCase):
 
     def test_sdk_sends_original_request_and_optional_profile(self):
         import httpx
-
-        from livemathematicianbench.agent import SingleTurnAgent
+        from openai import OpenAI
 
         request = request_for("Question" + SUFFIX, "local")
         routing = {
@@ -130,7 +130,7 @@ class AgentTests(unittest.TestCase):
         }
         for profile, extra in [(None, {}), (PARITY_PROFILE, routing)]:
 
-            def respond(client, req, extra=extra, **kwargs):
+            def respond(req, extra=extra):
                 self.assertEqual(str(req.url), OPENROUTER_URL + "/chat/completions")
                 self.assertEqual(json.loads(req.content), {**request, **extra})
                 return httpx.Response(
@@ -156,7 +156,17 @@ class AgentTests(unittest.TestCase):
                 patch.dict(
                     os.environ, LMB_API_KEY="local", LMB_BASE_URL=OPENROUTER_URL
                 ),
-                patch.object(httpx.Client, "send", respond),
+                httpx.Client(
+                    transport=httpx.MockTransport(respond), trust_env=False
+                ) as client,
+                patch("openai.OpenAI", partial(OpenAI, http_client=client)),
+                patch(
+                    "socket.getaddrinfo", side_effect=AssertionError("Unexpected DNS")
+                ),
+                patch(
+                    "socket.socket.connect",
+                    side_effect=AssertionError("Unexpected network"),
+                ),
             ):
                 agent = SingleTurnAgent(
                     logs_dir=Path("."), model_name="local", profile=profile
