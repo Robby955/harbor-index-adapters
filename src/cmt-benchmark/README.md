@@ -25,7 +25,7 @@ cmt-016/
   tests/
     Dockerfile
     test.sh
-    reference.json
+    reference-cmt-016.json
     grade.py
     worker.py
     verifier_init.py
@@ -47,7 +47,9 @@ harbor run -c run_cmt-benchmark.yaml
 harbor run -p datasets/cmt-benchmark -a nop -i cmt-001 -i cmt-004 -i cmt-009 -i cmt-016 -i cmt-037 -n 2 --max-retries 0
 ```
 
-The [Harbor oracle](https://github.com/Robby955/harbor-index-adapters/blob/9c66fc4a584b1d1270773e8ba1742d7a7900d920/revision/oracle-result.json) earned 1 on all 50 tasks with zero errors or retries. [Five no-answer controls](https://github.com/Robby955/harbor-index-adapters/blob/9c66fc4a584b1d1270773e8ba1742d7a7900d920/revision/nop-result.json) earned 0.
+For one paid Harbor run, replace the oracle entry in `run_cmt-benchmark.yaml` with the commented `CMTAgent` block. Set `CMT_API_KEY` to an OpenRouter key on the host and `CMT_BASE_URL` to `https://openrouter.ai/api/v1`. In the Harbor environment described below, run `PYTHONPATH="$PWD/src" harbor run -c run_cmt-benchmark.yaml`.
+
+I packed and extracted all 50 tasks with Harbor’s publisher before running the [oracle](https://github.com/Robby955/harbor-index-adapters/blob/0619820487beb442054724d5c268fd353698d053/packed/oracle.json) and [blank controls](https://github.com/Robby955/harbor-index-adapters/blob/0619820487beb442054724d5c268fd353698d053/packed/nop.json). All 50 references earned 1 and all five controls earned 0, with no errors or retries. [Reproduction steps](https://github.com/Robby955/harbor-index-adapters/blob/0619820487beb442054724d5c268fd353698d053/packed/README.md) include the task digests.
 
 The oracle copies each reference answer to `/logs/artifacts/answer.txt`. The verifier reads that file in a separate container. A correct answer earns 1. For any other ordinary outcome, the verifier writes 0 and records `incorrect`, `ungraded`, `invalid` or `missing` in `grade.json`. An infrastructure failure must be investigated before computing scores.
 
@@ -60,7 +62,7 @@ uv run --frozen cmt-benchmark --output-dir datasets/cmt-sanity --split sanity
 uv run --frozen cmt-benchmark --output-dir datasets/cmt-selection --task-ids 16 cmt-037
 ```
 
-Use `--limit` to take the first requested tasks and `--overwrite` to regenerate previously created tasks. The full and parity selections are identical. The five sanity indices are 1, 4, 9, 16 and 37. They cover the three grading routes and include corrected metadata, a long prompt and a multi-part answer.
+If upgrading from the original `tests/reference.json` layout, generate into a new directory. Use `--limit` to take the first requested tasks and `--overwrite` to regenerate previously created tasks. The full and parity selections are identical. The five sanity indices are 1, 4, 9, 16 and 37. They cover the three grading routes and include corrected metadata, a long prompt and a multi-part answer.
 
 For offline generation, use `--source-dir` with the pinned `cmt_data.jsonl` saved as `cmt.jsonl`, `scripts/evaluate.py` saved as `evaluate.py`, and `evaluator.py`, `parser.py` and `parser_rules.py` under `cmtbench/`. The SHA-256 checks are identical in both modes.
 
@@ -111,11 +113,14 @@ PYTHONPATH="$PWD/src" python -m unittest discover -s tests -v
 
 ## Notes & Caveats
 
-- [Standard CLI check](https://github.com/Robby955/harbor-index-adapters/blob/9c66fc4a584b1d1270773e8ba1742d7a7900d920/revision/codex/README.md). Harbor ran `codex@0.171.0` with `openrouter/openai/gpt-5.4-mini` at medium reasoning effort on the five sanity tasks. All five submitted answers received valid rewards, one correct, with no errors or retries. This separate check tests the installed agent. Only the single-turn comparison contributes to parity.
+- [Standard CLI check](https://github.com/Robby955/harbor-index-adapters/blob/0619820487beb442054724d5c268fd353698d053/packed/codex/README.md). Harbor ran `codex@0.171.0` with `openrouter/openai/gpt-5.4-mini` at medium reasoning effort on the five updated sanity tasks. All five returned valid rewards, with 1 correct and no errors or retries. Only the single-turn comparison contributes to parity.
+- The [archive check](https://github.com/Robby955/harbor-index-adapters/blob/0619820487beb442054724d5c268fd353698d053/packed/cache/README.md) reproduced a Docker cache collision on tasks 013 and 015 when Harbor set archive timestamps to zero. Each reference now has a task-specific filename. Docker moves it to `/tests/reference.json` inside the verifier. All 50 reference contents and the scoring code are unchanged from dataset `7dc1f28`.
 - The [measured dataset](https://github.com/Robby955/harbor-datasets/tree/1cc8228fc127c60e7dbdb9434153affd15d720ee/datasets/cmt-benchmark) predates the verifier fix. On a worker timeout or nonzero exit the controller checks the reference in a fresh worker. If the reference passes, the submission scores zero as `ungraded`. A broken reference or persistent worker failure remains a trial error. [Replaying the 310 saved calls](https://github.com/Robby955/harbor-index-adapters/blob/9c66fc4a584b1d1270773e8ba1742d7a7900d920/revision/fidelity/REPLAY.md) reproduced every status and reward.
 - Two [upstream grading limitations](https://github.com/Robby955/harbor-index-adapters/blob/9c66fc4a584b1d1270773e8ba1742d7a7900d920/revision/fidelity/README.md) remain. Problem 001 can accept a repeated spin density. Problem 002 can reject reordered corners tied on the first coordinate. Both behaviors match the pinned grader. On problem 033 a tuple in place of a scalar now scores zero instead of losing the reward.
 - The upstream query configuration points to an older anonymous snapshot. This adapter uses the [corrected release](https://huggingface.co/datasets/CMTBenchmark/cmt_benchmark#version-and-changelog). The single-question option in the upstream runner reindexes the selected prompt before reading the solution. This adapter carries each original index and its grading fields together.
+- The [upstream DeepSeek route](https://github.com/JamesRoggeveen/cmt_benchmark_data/blob/c1141831af337724a4a47f66f2410c525c861b66/src/cmtbench/query.py#L153-L194) uses `query_together_async` to combine the instruction and task into one user message for [R1 and V3](https://github.com/JamesRoggeveen/cmt_benchmark_data/blob/c1141831af337724a4a47f66f2410c525c861b66/src/cmtbench/config/model_config.json#L30-L39). The pinned release does not list DeepSeek V4.1 Flash. Both sides of this comparison used the [`query_openai_async` format](https://github.com/JamesRoggeveen/cmt_benchmark_data/blob/c1141831af337724a4a47f66f2410c525c861b66/src/cmtbench/query.py#L89-L101) with a separate system message and user message. The original score therefore measures that format only.
 - Two source prompts, indices 18 and 28, contain formatting examples that coincide with their references. Both are preserved. As in the original, format and ordering can affect parsing.
+- In a [formatting check](https://github.com/harbor-index/adapters/pull/110#pullrequestreview-6381028905), removing only LaTeX spacing commands (backslash-space, `\,`, `\quad`) and `\left` and `\right` from the 24 ungraded answers made 12 score as correct, six per side. These were all six answers to `cmt-002`, four to `cmt-049` (original rounds 1 and 3, Harbor rounds 2 and 3), and one each to `cmt-011` (original round 1) and `cmt-037` (Harbor round 1). In particular, the six zeros on `cmt-002` reflect parsing failures. The published scores use the unmodified answers.
 - The paper used human grading for some answers that failed to parse. The automated reward is provisional for such responses. Preserve the raw answers and report the ungraded count separately. A score with these responses counted as misses differs from a human-adjudicated score.
 - The verifier imports the upstream grading code without its API clients. It evaluates the transformed mathematical expressions with a restricted arithmetic interpreter in an unprivileged worker. Unsupported syntax can fail to parse. The worker agreed with the upstream scorer on 900 archived responses using their original metadata and 150 controls on this release. This check measures agreement on those cases only.
 - Both containers default to offline operation. For the CLI check, mount the pinned Codex and ripgrep binaries read-only and allow only `openrouter.ai` during the agent phase. The linked scripts do this with web search disabled. The verifier remains offline. The host-side agent makes a single inference request without tools.

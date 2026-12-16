@@ -90,6 +90,12 @@ class Problem:
     def name(self) -> str:
         return f"cmt-benchmark/{self.slug}"
 
+    @property
+    def reference_path(self) -> str:
+        # Published archives zero file times. Unique paths prevent BuildKit
+        # from reusing another task's same-sized answer (harbor#3827).
+        return f"tests/reference-{self.slug}.json"
+
     def render(self, template: dict[str, bytes]) -> dict[str, bytes]:
         result = template.copy()
         result["task.toml"] = (
@@ -120,7 +126,7 @@ class Problem:
             "functions": self.functions,
             "solution": self.solution,
         }
-        result["tests/reference.json"] = (
+        result[self.reference_path] = (
             json.dumps(reference, ensure_ascii=False) + "\n"
         ).encode()
         return result
@@ -189,12 +195,14 @@ class CMTBenchmarkAdapter:
         selected = self.select(problems(inputs.pop("cmt.jsonl")))
         common = {name: (TEMPLATE / name).read_bytes() for name in TEMPLATE_FILES}
         common.update({f"tests/upstream/{name}": data for name, data in inputs.items()})
-        expected = set(common) | {"tests/reference.json"}
         if self.output_dir.is_symlink():
             raise ValueError(f"Refusing a linked output directory: {self.output_dir}")
         for problem in selected:
             check_destination(
-                self.output_dir / problem.slug, problem.name, expected, self.overwrite
+                self.output_dir / problem.slug,
+                problem.name,
+                set(common) | {problem.reference_path},
+                self.overwrite,
             )
         for problem in selected:
             for name, data in problem.render(common).items():

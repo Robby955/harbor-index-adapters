@@ -52,7 +52,8 @@ class GeneratorTests(unittest.TestCase):
             row = self.rows[idx].copy()
             prompt = row.pop("prompt")
             self.assertEqual(
-                json.loads((task / "tests/reference.json").read_bytes()), row
+                json.loads((task / f"tests/reference-{task.name}.json").read_bytes()),
+                row,
             )
             spec = tomllib.loads((task / "task.toml").read_text())
             self.assertEqual(spec["task"]["name"], "cmt-benchmark/" + task.name)
@@ -80,6 +81,21 @@ class GeneratorTests(unittest.TestCase):
             self.assertEqual(
                 (task / "artifacts/answer.txt").read_text(), row["solution"]
             )
+
+    def test_equal_size_references_have_distinct_build_paths(self):
+        self.generate(task_ids=["13", "15"])
+        paths = []
+        for idx in (13, 15):
+            tests = self.root / f"cmt-{idx:03d}" / "tests"
+            (reference,) = tests.glob("reference-cmt-*.json")
+            self.assertEqual(json.loads(reference.read_bytes())["index"], idx)
+            self.assertIn(
+                "COPY --chmod=0444 reference-cmt-*.json /tests/",
+                (tests / "Dockerfile").read_text(),
+            )
+            paths.append(reference)
+        self.assertEqual(paths[0].stat().st_size, paths[1].stat().st_size)
+        self.assertNotEqual(paths[0].name, paths[1].name)
 
     def test_duplicate_ids_unknown_and_limit(self):
         for params in (
