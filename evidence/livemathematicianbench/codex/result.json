@@ -1,0 +1,42 @@
+{
+  "benchmark": "LiveMathematicianBench",
+  "purpose": "standard agent execution check",
+  "harbor_version": "0.28.0",
+  "harbor_revision": "3fec2719c2e0e4270e55d771df5898557eeba9c0",
+  "agent": "codex@0.171.0",
+  "model": "openrouter/openai/gpt-5.4-mini",
+  "reasoning_effort": "medium",
+  "web_search": "disabled",
+  "mounts_read_only_sha256": {
+    "/usr/local/bin/codex": "9ba12ec7712e2905b2ea00791f4ebddc9528629cc955d11d25272de445e10643",
+    "/usr/local/bin/rg": "e36d0eb52e70696bdf1781392722e05a21bb91d3b7b762ef5ec20e5df2ec687b"
+  },
+  "allowed_agent_hosts": [
+    "openrouter.ai"
+  ],
+  "verifier_network_mode": "no-network",
+  "jobs": {
+    "lmb-cli": {
+      "n_completed_trials": 5,
+      "n_errored_trials": 0,
+      "n_retries": 0,
+      "n_input_tokens": 91332,
+      "n_cache_tokens": 45568,
+      "n_output_tokens": 11147,
+      "cost_usd": 0.0879021,
+      "n_correct": 1
+    }
+  },
+  "n_trials": 5,
+  "n_correct": 1,
+  "n_errors": 0,
+  "n_retries": 0,
+  "harbor_estimated_cost_usd": 0.0879021,
+  "rewards": {
+    "lmb-2606-12181v2-alt1": 1,
+    "lmb-2606-12659v1-alt1": 0,
+    "lmb-2606-13199v1-alt1": 0,
+    "lmb-2606-27066v1-alt1": 0,
+    "lmb-2606-28211v1-orig": 0
+  }
+}
