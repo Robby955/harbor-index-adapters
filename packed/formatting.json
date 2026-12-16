@@ -1,0 +1,222 @@
+{
+  "tokens": [
+    "\\ ",
+    "\\,",
+    "\\quad",
+    "\\left",
+    "\\right"
+  ],
+  "counts": {
+    "correct": 12,
+    "ungraded": 3,
+    "incorrect": 9
+  },
+  "recovered": [
+    "runs/round1/harbor/cmt-002/normalized",
+    "runs/round1/harbor/cmt-037/normalized",
+    "runs/round1/native/cmt-002/normalized",
+    "runs/round1/native/cmt-011/normalized",
+    "runs/round1/native/cmt-049/normalized",
+    "runs/round2/harbor/cmt-002/normalized",
+    "runs/round2/harbor/cmt-049/normalized",
+    "runs/round2/native/cmt-002/normalized",
+    "runs/round3/harbor/cmt-002/normalized",
+    "runs/round3/harbor/cmt-049/normalized",
+    "runs/round3/native/cmt-002/normalized",
+    "runs/round3/native/cmt-049/normalized"
+  ],
+  "trials": {
+    "runs/round1/harbor/cmt-002/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/harbor/cmt-002/normalized": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-011/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/harbor/cmt-011/normalized": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/harbor/cmt-023/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/harbor/cmt-023/normalized": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/harbor/cmt-037/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/harbor/cmt-037/normalized": [
+      "correct",
+      1
+    ],
+    "runs/round1/harbor/cmt-049/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/harbor/cmt-049/normalized": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-002/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/native/cmt-002/normalized": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-011/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/native/cmt-011/normalized": [
+      "correct",
+      1
+    ],
+    "runs/round1/native/cmt-014/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/native/cmt-014/normalized": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/native/cmt-023/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/native/cmt-023/normalized": [
+      "incorrect",
+      0
+    ],
+    "runs/round1/native/cmt-049/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round1/native/cmt-049/normalized": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-002/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/harbor/cmt-002/normalized": [
+      "correct",
+      1
+    ],
+    "runs/round2/harbor/cmt-023/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/harbor/cmt-023/normalized": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/harbor/cmt-049/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/harbor/cmt-049/normalized": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-002/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/native/cmt-002/normalized": [
+      "correct",
+      1
+    ],
+    "runs/round2/native/cmt-023/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/native/cmt-023/normalized": [
+      "incorrect",
+      0
+    ],
+    "runs/round2/native/cmt-049/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round2/native/cmt-049/normalized": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-002/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/harbor/cmt-002/normalized": [
+      "correct",
+      1
+    ],
+    "runs/round3/harbor/cmt-011/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/harbor/cmt-011/normalized": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/harbor/cmt-023/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/harbor/cmt-023/normalized": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/harbor/cmt-049/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/harbor/cmt-049/normalized": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-002/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/native/cmt-002/normalized": [
+      "correct",
+      1
+    ],
+    "runs/round3/native/cmt-023/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/native/cmt-023/normalized": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-037/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/native/cmt-037/normalized": [
+      "incorrect",
+      0
+    ],
+    "runs/round3/native/cmt-049/raw": [
+      "ungraded",
+      0
+    ],
+    "runs/round3/native/cmt-049/normalized": [
+      "correct",
+      1
+    ]
+  }
+}

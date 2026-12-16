@@ -1,0 +1,39 @@
+{
+  "task_name": "cmt-benchmark/cmt-037",
+  "task_checksum": "95b6ba78d68d78e4a6b0bd14fb6bf4cf2d8c15d9158bb66e9bd5796de316d218",
+  "started_at": "2026-12-16T23:21:35.733021Z",
+  "finished_at": "2026-12-16T23:22:07.336483Z",
+  "agent_info": {
+    "name": "codex",
+    "version": "0.171.0",
+    "model_info": {
+      "name": "openai/gpt-5.4-mini",
+      "provider": "openrouter"
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "reward_valid": true,
+  "exception_info": null,
+  "job": "cmt-cli",
+  "task_digest": "sha256:ad1e2e96d1be2fd74a96388475ef9bd09d59d740ea498fe742dc8b95b3f5de6e",
+  "answer": "\\boxed{1;2}\n",
+  "answer_sha256": "11770eea9f3c8a3fc8589adb201686fbd70eaa092d6e24d3f2a53681c0810144",
+  "reward_txt": "0\n",
+  "usage": {
+    "n_input_tokens": 15571,
+    "n_cache_tokens": 13696,
+    "n_output_tokens": 220,
+    "cost_usd": 0.00256605
+  },
+  "grade": {
+    "index": 37,
+    "status": "incorrect",
+    "reward": 0
+  },
+  "archive_sha256": "82ca9c20fbce4eabac1c5e02b567a5eba9eefb4c093542cee1a8f319ae9cbe23"
+}

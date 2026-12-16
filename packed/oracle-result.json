@@ -1,0 +1,89 @@
+{
+    "schema_version": 1,
+    "id": "b7a27d38-f1b4-436b-87f2-d671f13f0d09",
+    "started_at": "2026-12-16T18:16:15.307437",
+    "updated_at": "2026-12-16T18:20:59.167330",
+    "finished_at": "2026-12-16T18:20:59.167330",
+    "n_total_trials": 50,
+    "stats": {
+        "n_completed_trials": 50,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__cmt-benchmark": {
+                "n_trials": 50,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "cmt-000__XKZoeXb",
+                            "cmt-001__RimooHi",
+                            "cmt-002__H7RnbCt",
+                            "cmt-003__fSMTAeX",
+                            "cmt-004__C7LFqfb",
+                            "cmt-005__wF3Wnwy",
+                            "cmt-006__s5Rnhgz",
+                            "cmt-007__4jESJaY",
+                            "cmt-008__LpNwY7k",
+                            "cmt-009__3H3xfiF",
+                            "cmt-010__kHcwkZL",
+                            "cmt-011__CYGPzfd",
+                            "cmt-012__tzkeQzN",
+                            "cmt-013__j94hMAg",
+                            "cmt-014__R87E7A6",
+                            "cmt-015__KSsaCyd",
+                            "cmt-016__gpUTtK6",
+                            "cmt-017__43W4drc",
+                            "cmt-018__9j6gbJQ",
+                            "cmt-019__MxfbigB",
+                            "cmt-020__PEGfZ8J",
+                            "cmt-021__sV2QKHh",
+                            "cmt-022__FZvxnm9",
+                            "cmt-023__FJ8hJ8P",
+                            "cmt-024__cid62fm",
+                            "cmt-025__VjVPKHC",
+                            "cmt-026__9autMwM",
+                            "cmt-027__Zt7pKgm",
+                            "cmt-028__UHWbG6K",
+                            "cmt-029__DxH7PrT",
+                            "cmt-030__39bakyh",
+                            "cmt-031__yDwHyvG",
+                            "cmt-032__qC3Gmbj",
+                            "cmt-033__zXZWuTi",
+                            "cmt-034__KxdLJqQ",
+                            "cmt-035__9MxCQ5V",
+                            "cmt-036__XmWqc4C",
+                            "cmt-037__i3UW9nC",
+                            "cmt-038__bMdmE7T",
+                            "cmt-039__aKaVNwG",
+                            "cmt-040__NWFNjcv",
+                            "cmt-041__rdKxMqA",
+                            "cmt-042__whk3YEc",
+                            "cmt-043__esy4Rwu",
+                            "cmt-044__t8ZTh2A",
+                            "cmt-045__BPUScBe",
+                            "cmt-046__ckFpU6H",
+                            "cmt-047__ogj2WGV",
+                            "cmt-048__MmfC3fG",
+                            "cmt-049__Ud5yBk8"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}
