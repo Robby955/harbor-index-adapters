@@ -61,7 +61,7 @@
         ],
         "parity_unmatching_agents": [],
         "parity_costs": "$1.724116",
-        "notes": "Full June comparison, three rounds per side. Cost covers 696 fresh model responses. The registry count is the 116 unique tasks submitted in dataset PR #371, pending publication. The eight-question pilot is a subset. Sanity checks and standard-agent tests are separate. Codex 0.171.0 returned five valid rewards on the revised sanity tasks with 2 correct. See https://github.com/Robby955/harbor-index-adapters/blob/ed7808ff7760c51b7305301732a2e6fe85cef15c/evidence/livemathematicianbench/packed/codex/README.md"
+        "notes": "Full June comparison, three rounds per side. Cost covers 696 fresh model responses. The registry count is the 116 unique tasks submitted in dataset PR #371, pending publication. The eight-question pilot is a subset. Sanity checks and standard-agent tests are separate. Codex 0.171.0 returned five valid rewards on the packed sanity tasks before the whitespace rule changed, with 2 correct. See https://huggingface.co/datasets/TrickyRex/livemathematicianbench-parity-experiments/blob/d7c273ae58c5d6f5bface6775df12af2beb5cda7/adapters/livemathematicianbench/packed/codex/README.md"
       }
     ]
   }

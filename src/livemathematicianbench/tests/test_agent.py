@@ -177,3 +177,129 @@ class AgentTests(unittest.TestCase):
                     metadata["wire_sha256"], request_hash({**request, **extra})
                 )
                 self.assertEqual(metadata["profile"], profile)
+
+    def run_trial(self, payload, *, upload_error=None):
+        """Use the real SDK parser and Harbor's reward policy with no network."""
+        import tempfile
+        from unittest.mock import AsyncMock
+
+        import httpx
+        import openai
+        from harbor.agents.computer_1.runtime import RuntimeRequestError
+        from harbor.agents.installed.base import ApiError
+        from harbor.models.agent.context import AgentContext
+        from harbor.models.trial.result import ExceptionInfo, TrialResult
+        from harbor.models.verifier.result import VerifierResult
+        from openai import OpenAI
+
+        def respond(req):
+            if payload == "timeout":
+                raise httpx.ReadTimeout("time budget", request=req)
+            if isinstance(payload, int):
+                return httpx.Response(payload, json={"error": {"message": "failed"}})
+            return httpx.Response(200, json=payload)
+
+        context = AgentContext()
+        env = AsyncMock()
+        env.upload_file.side_effect = upload_error
+        error = None
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            httpx.Client(
+                transport=httpx.MockTransport(respond), trust_env=False
+            ) as http,
+            patch(
+                "livemathematicianbench.agent.make_client",
+                return_value=OpenAI(api_key="local", http_client=http, max_retries=0),
+            ),
+        ):
+            agent = SingleTurnAgent(logs_dir=Path(tmp), model_name="local")
+            try:
+                asyncio.run(agent.run("Question" + SUFFIX, env, context))
+            except (
+                ApiError,
+                RuntimeRequestError,
+                openai.OpenAIError,
+                TimeoutError,
+            ) as exc:
+                error = ExceptionInfo.from_exception(exc)
+            if upload_error is not None:
+                env.upload_file.assert_awaited_once()
+            elif error:
+                env.upload_file.assert_not_awaited()
+            else:
+                env.upload_file.assert_awaited_once_with(
+                    Path(tmp) / "answer.txt", "/logs/artifacts/answer.txt"
+                )
+                self.assertEqual(
+                    (Path(tmp) / "answer.txt").read_text(),
+                    payload["choices"][0]["message"]["content"],
+                )
+
+        # Simulate a verifier returning zero even after an agent failure.
+        trial = TrialResult.model_construct(
+            exception_info=error,
+            verifier_result=VerifierResult(rewards={"reward": 0}),
+        )
+        return error.exception_type if error else None, trial.reward_valid, context
+
+    @staticmethod
+    def reply(content, finish="stop", refusal=None):
+        return {
+            "model": "local",
+            "choices": [
+                {
+                    "index": 0,
+                    "finish_reason": finish,
+                    "message": {
+                        "role": "assistant",
+                        "content": content,
+                        "refusal": refusal,
+                    },
+                }
+            ],
+            "usage": {"prompt_tokens": 12, "completion_tokens": 4, "total_tokens": 16},
+        }
+
+    def test_provider_failures_exclude_a_missing_answer_zero(self):
+        for payload, expected in [
+            ({}, "UnknownApiError"),
+            ({"choices": []}, "UnknownApiError"),
+            ({"choices": [{"finish_reason": "stop"}]}, "UnknownApiError"),
+            (self.reply(None), "UnknownApiError"),
+            (self.reply("A", "error"), "UnknownApiError"),
+            (self.reply("A", None), "UnknownApiError"),
+            (402, "ApiUsageLimitError"),
+            (408, "UnknownApiError"),
+            (409, "UnknownApiError"),
+            (401, "AuthenticationError"),
+            (429, "RateLimitError"),
+            (500, "InternalServerError"),
+        ]:
+            with self.subTest(payload=payload):
+                error, valid, _ = self.run_trial(payload)
+                self.assertEqual(error, expected)
+                self.assertFalse(valid)
+
+    def test_real_model_misses_keep_the_zero(self):
+        for payload, expected in [
+            (self.reply("B"), None),
+            (self.reply(""), None),
+            (self.reply("", "length"), None),
+            (self.reply(None, "length"), "OutputTokenExceededError"),
+            (self.reply(None, refusal="Declined"), "AgentSafetyRefusalError"),
+            (self.reply(None, "content_filter"), "AgentSafetyRefusalError"),
+            ("timeout", "AgentTimeoutError"),
+        ]:
+            with self.subTest(payload=payload):
+                error, valid, context = self.run_trial(payload)
+                self.assertEqual(error, expected)
+                self.assertTrue(valid)
+                if payload != "timeout":
+                    self.assertEqual(context.n_output_tokens, 4)
+                    self.assertEqual("answer_sha256" in context.metadata, error is None)
+
+    def test_failed_answer_upload_excludes_the_zero(self):
+        error, valid, _ = self.run_trial(self.reply("A"), upload_error=OSError())
+        self.assertEqual(error, "RuntimeRequestError")
+        self.assertFalse(valid)
