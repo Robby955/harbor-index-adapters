@@ -112,6 +112,18 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         )
         for failure, expected in (
             (openai.APITimeoutError(request=request), ApiError),
+            (
+                openai.APIStatusError(
+                    "payment", response=httpx.Response(402, request=request), body=None
+                ),
+                ApiError,
+            ),
+            (
+                openai.ConflictError(
+                    "conflict", response=httpx.Response(409, request=request), body=None
+                ),
+                ApiError,
+            ),
             (denied, AgentAuthenticationError),
         ):
             with (
@@ -131,6 +143,103 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(policy.should_retry, expected is ApiError)
                 self.assertNotIn("private diagnostic", str(raised.exception))
                 env.upload_file.assert_not_awaited()
+
+    async def test_malformed_completion_is_not_a_scored_miss(self):
+        from harbor.agents.installed.base import ApiError
+        from harbor.models.agent.context import AgentContext
+        from harbor.models.trial.error_policy import policy_for
+
+        for choices in (
+            [],
+            [SimpleNamespace(message=None)],
+            [
+                SimpleNamespace(
+                    finish_reason="stop", message=SimpleNamespace(content=None)
+                )
+            ],
+            [
+                SimpleNamespace(
+                    finish_reason="stop", message=SimpleNamespace(content="\ud800")
+                )
+            ],
+        ):
+            with (
+                self.subTest(choices=choices),
+                TemporaryDirectory() as tmp,
+                patch(
+                    "cmt_benchmark.agent.make_client", return_value=AsyncMock()
+                ) as client,
+            ):
+                client.return_value.chat.completions.create.return_value = (
+                    SimpleNamespace(choices=choices, usage=None, model="local-model")
+                )
+                agent = CMTAgent(logs_dir=Path(tmp), model_name="local-model")
+                env = AsyncMock()
+                with self.assertRaises(ApiError) as raised:
+                    await agent.run(INSTRUCTION, env, AgentContext())
+                self.assertFalse(
+                    policy_for(type(raised.exception).__name__).has_valid_reward
+                )
+                env.upload_file.assert_not_awaited()
+
+    async def test_output_limit_preserves_metadata_without_answer_bytes(self):
+        from harbor.agents.installed.base import OutputTokenExceededError
+        from harbor.models.agent.context import AgentContext
+        from harbor.models.trial.error_policy import policy_for
+
+        options = completion_options(PARITY_PROFILE)
+        extra = options.pop("extra_body")
+        for content in (None, ""):
+            with (
+                self.subTest(content=content),
+                TemporaryDirectory() as tmp,
+                patch(
+                    "cmt_benchmark.agent.make_client", return_value=AsyncMock()
+                ) as client,
+            ):
+                message = SimpleNamespace(content=content, refusal=None)
+                client.return_value.chat.completions.create.return_value = (
+                    SimpleNamespace(
+                        choices=[
+                            SimpleNamespace(message=message, finish_reason="length")
+                        ],
+                        usage=SimpleNamespace(
+                            prompt_tokens=17, completion_tokens=65536
+                        ),
+                        model="served-model",
+                    )
+                )
+                agent = CMTAgent(
+                    logs_dir=Path(tmp), model_name="local-model", profile=PARITY_PROFILE
+                )
+                env, context = AsyncMock(), AgentContext()
+                if content is None:
+                    with self.assertRaises(OutputTokenExceededError) as raised:
+                        await agent.run(INSTRUCTION, env, context)
+                    policy = policy_for(type(raised.exception).__name__)
+                    self.assertTrue(policy.has_valid_reward and policy.should_grade)
+                    self.assertFalse(policy.should_retry)
+                    env.upload_file.assert_not_awaited()
+                else:
+                    await agent.run(INSTRUCTION, env, context)
+                    path = Path(tmp) / "answer.txt"
+                    self.assertEqual(path.read_bytes(), b"")
+                    env.upload_file.assert_awaited_once_with(
+                        path, "/logs/artifacts/answer.txt"
+                    )
+                self.assertEqual(
+                    (context.n_input_tokens, context.n_output_tokens), (17, 65536)
+                )
+                self.assertEqual(
+                    context.metadata,
+                    {
+                        "profile": PARITY_PROFILE,
+                        "served_model": "served-model",
+                        "finish_reason": "length",
+                        "request_sha256": request_hash(REQUEST),
+                        "wire_sha256": request_hash({**REQUEST, **options, **extra}),
+                    },
+                )
 
     async def test_refusal_and_artifact_delivery(self):
         from harbor.agents.computer_1.runtime import RuntimeRequestError
@@ -261,7 +370,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
                     config, logs_dir=Path(tmp)
                 )
                 self.assertEqual(
-                    (agent.name(), agent.version()), ("cmt-single-turn", "0.1.0")
+                    (agent.name(), agent.version()), ("cmt-single-turn", "0.1.1")
                 )
                 env, context = AsyncMock(), AgentContext()
                 await agent.setup(env)

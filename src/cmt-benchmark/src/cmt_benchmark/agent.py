@@ -39,7 +39,7 @@ class CMTAgent(BaseAgent):
         return "cmt-single-turn"
 
     def version(self) -> str:
-        return "0.1.0"
+        return "0.1.1"
 
     async def setup(self, environment: BaseEnvironment) -> None:
         """No tools or credentials are installed in the task container."""
@@ -77,34 +77,45 @@ class CMTAgent(BaseAgent):
                 raise
             raise ApiError(f"Completion failed ({type(exc).__name__})") from None
 
-        if not getattr(response, "choices", None):
+        choices = getattr(response, "choices", None)
+        if not isinstance(choices, list) or not choices:
             raise ApiError("Provider returned no completion")
-        choice = response.choices[0]
-        if choice.finish_reason == "error":
+        choice = choices[0]
+        finish_reason = getattr(choice, "finish_reason", None)
+        if not isinstance(finish_reason, str) or not finish_reason:
+            raise ApiError("Provider omitted the completion finish reason")
+        if finish_reason == "error":
             raise ApiError("Provider reported a failed generation")
+        # A generation can exhaust its output budget before producing answer
+        # bytes. Keep the request and usage evidence even for that scored miss.
+        usage = getattr(response, "usage", None)
+        if usage:
+            context.n_input_tokens = getattr(usage, "prompt_tokens", None)
+            context.n_output_tokens = getattr(usage, "completion_tokens", None)
+        extra_body = options.pop("extra_body", {})
+        context.metadata = {
+            "profile": profile,
+            "served_model": getattr(response, "model", None),
+            "finish_reason": finish_reason,
+            "request_sha256": request_hash(request),
+            "wire_sha256": request_hash({**request, **options, **extra_body}),
+        }
         message = getattr(choice, "message", None)
         text = getattr(message, "content", None)
         if not text and getattr(message, "refusal", None):
             text = message.refusal
-        if not text and choice.finish_reason == "content_filter":
+        if not text and finish_reason == "content_filter":
             raise AgentSafetyRefusalError("Provider filtered the response")
-        if text is None and choice.finish_reason == "length":
+        if text is None and finish_reason == "length":
             raise OutputTokenExceededError("Generation exhausted the output budget")
         if not isinstance(text, str):
             raise ApiError("Provider returned no message content")
-        answer = text.encode("utf-8")
-        if response.usage:
-            context.n_input_tokens = response.usage.prompt_tokens
-            context.n_output_tokens = response.usage.completion_tokens
-        extra_body = options.pop("extra_body", {})
-        context.metadata = {
-            "profile": profile,
-            "served_model": response.model,
-            "finish_reason": choice.finish_reason,
-            "request_sha256": request_hash(request),
-            "wire_sha256": request_hash({**request, **options, **extra_body}),
-            "answer_sha256": hashlib.sha256(answer).hexdigest(),
-        }
+        try:
+            answer = text.encode("utf-8")
+        except UnicodeEncodeError:
+            raise ApiError("Provider returned invalid Unicode") from None
+        if answer:
+            context.metadata["answer_sha256"] = hashlib.sha256(answer).hexdigest()
         path = self.logs_dir / "answer.txt"
         try:
             path.write_bytes(answer)
